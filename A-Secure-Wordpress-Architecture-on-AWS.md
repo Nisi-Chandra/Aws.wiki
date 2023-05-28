@@ -122,6 +122,7 @@ Step : 4.c Select the WordPress-Private-1 Subnet >> Right Click >> Edit route ta
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/81e8e310-05e0-4979-afee-f5ad37548545)
 
 Step : 4.d Select the WordPress-Public-1 Subnet >> Right Click >> Edit route table association >> Select WordPress-Public >> Save
+
 Step : 4.e Select the WordPress-Public-2 Subnet >> Right Click >> Edit route table association >> Select WordPress-Public >> Save
 
 Step 5. Create a NAT gateway.
