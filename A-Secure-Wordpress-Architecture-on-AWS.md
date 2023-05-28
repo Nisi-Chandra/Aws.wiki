@@ -262,13 +262,13 @@ Step 10.c : Install WordPress:
 
  # wget https://wordpress.org/wordpress-6.0.tar.gz
 
-Step 10.d : Extract and copy to Apache document root and set Apache permission.
+Step 10.d : Extract and copy to Apache document root and set proper Apache permission.
  
-Step 10.e : Copy wp-config-sample.php to wp-config.php and set the DB name, DB User , DB Password and DB Host address.
+Step 10.e : Copy wp-config-sample.php to wp-config.php and set the DB name, DB User , DB Password and DB Host address (Backend server Private IP).
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c0a4f734-813a-4cf5-b690-96e11f4738ac)
 
-Access the website using Public DNS Name : You can see the installation page and you may set up and install wordPress.
+Access the website using Front end server's Public DNS Name : You can see the installation page and you may set up and install wordPress.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/037d4564-620f-475a-936a-526e693e5d7b)
 
