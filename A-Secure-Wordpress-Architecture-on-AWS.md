@@ -61,7 +61,7 @@ VPC, default Route table can be renamed to Wordpress-Public
 
 Step 3 : Create the Subnets associated with the VPCs.
 
-Note : There will be three Subnets will be present by default, which belongs to default VPC's subnets . We need to create new Subnets for the WordPress VPC . A public subnet is a subnet in which the instance has the public IPV4 address and the routing table associated with that instance should have a Internet Gateway entry added. For a Private subnet, there may or may not have the public IP address; and there wont be any entry for Internet Gateway in the routing table. There might be a entry for  NAT gateway for internet access from the private subnet. The public can not access private subnet instances.
+Note : There will be three Subnets present by default, which belongs to default VPC's subnets. We need to create new Subnets for the WordPress VPC . A public subnet is a subnet in which the instance has the public IPV4 address and the route table associated with that instance should have a Internet Gateway entry added. For a Private subnet, there may or may not have the public IP address; and there wont be any entry for Internet Gateway in the routing table. There might be a entry for  NAT gateway for internet access from the private subnet. The public can not access private subnet instances.
 
  Subnet Creation Details:
 
