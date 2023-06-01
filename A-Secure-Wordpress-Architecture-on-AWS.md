@@ -18,7 +18,7 @@ Backend access structure :
 
 So as per this design, WordPress frontend will be public to the clients and the Database will not be accessible from the outside world.
 
-Here are the detailed Steps for a Quick View :
+# Here are the detailed Steps for a Quick View :
 
 1. Create a VPC called WordPress VPC
 2. Create and attach the Internet Gateway for the VPC.
@@ -33,7 +33,7 @@ Here are the detailed Steps for a Quick View :
 
 Lets have an in-depth view on the steps:
 
-Step 1. Create a VPC called WordPress VPC (Selecting Region as Ohio Region).
+# Step 1. Create a VPC called WordPress VPC (Selecting Region as Ohio Region).
     VPC  >> Create VPC
                  VPC Settings :
                              Resources: VPC Only
@@ -42,7 +42,7 @@ CIDR Block : 172.16.0.0/16
                              
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9eaf126b-df3a-4c45-86ad-969b522bd906)
 
-Step 2. Create and attach the Internet Gateway for the VPC.
+# Step 2. Create and attach the Internet Gateway for the VPC.
  
  VPC  >> Internet gateways >> Create Internet gateway >>
 
@@ -59,7 +59,7 @@ Step 2.b Attach the Internet Gateway to the VPC WordPressVPC
 Now you may Edit VPC settings >> DNS settings >> Enable DNS hostnames for public DNS name.
 VPC, default Route table can be renamed to Wordpress-Public
 
-Step 3 : Create the Subnets associated with the VPCs.
+# Step 3 : Create the Subnets associated with the VPCs.
 
 Note : There will be three Subnets present by default, which belongs to default VPC's subnets. We need to create new Subnets for the WordPress VPC . A public subnet is a subnet in which the instance has the public IPV4 address and the route table associated with that instance should have a Internet Gateway entry added. For a Private subnet, there may or may not have the public IP address; and there wont be any entry for Internet Gateway in the routing table. There might be a entry for  NAT gateway for internet access from the private subnet. The public can not access private subnet instances.
 
@@ -100,7 +100,7 @@ Now we need to edit Subnet settings of all the public subnets ( WordPress-Public
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/09a9c8ba-63db-4338-aba1-5db3bc5d3286)
 
 
-Step 4. Create and assign route table for Private subnet 
+# Step 4. Create and assign route table for Private subnet 
 
 Route table settings : 
 Name : Wordpress-Private
@@ -125,7 +125,7 @@ Step : 4.d Select the WordPress-Public-1 Subnet >> Right Click >> Edit route tab
 
 Step : 4.e Select the WordPress-Public-2 Subnet >> Right Click >> Edit route table association >> Select WordPress-Public >> Save
 
-Step 5. Create a NAT gateway.
+# Step 5. Create a NAT gateway.
 
 A NAT gateway is a Network Address Translation (NAT) service. You can use a NAT gateway so that instances in a private subnet can connect to services outside your VPC but external services cannot initiate a connection with those instances.
 
@@ -150,7 +150,7 @@ VPC >> Route tables >>  Wordpress-Private >> Edit routes >>add  0.0.0.0/0  Targe
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/597ac2eb-8632-48ec-96cd-e9eb8e435e36)
 
-Step 6 : Create Security Groups.
+# Step 6 : Create Security Groups.
 
 In this step, we need to create necessary security groups for the instances.
 
@@ -172,13 +172,13 @@ In this Wp-backend-sg, SSH access is allowed from Bastion server and 3306 port i
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a9a872da-1f4d-414c-9eb3-cd4ffb55c0a9)
 
-Step 7 : Create a Key pair 
+# Step 7 : Create a Key pair 
 
 Create a key pair for accessing the Instances. 
 
 We need to provide the key pair to Amazon EC2 when we create the instance, and then use that key pair to authenticate when you connect to the instance.
 
-Step 8 : Create Instances.
+# Step 8 : Create Instances.
 
 Step 8.a . Create Instance :  Bastion-Server 
 
@@ -228,7 +228,7 @@ Launch Instance.
 
 Step 8.d You may verify the connectivity to Internet for all the instances.
 
-Step 9 : Database Installation and configuration
+# Step 9 : Database Installation and configuration
 
 Step 9.1 Set up the Database server using below steps:
 
@@ -245,22 +245,22 @@ Switch to unix_socket authentication [Y/n] need to be provided as NO.
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c1d2e8ff-f670-4a0b-a99c-bbb02a24b545)
 
-Step 10. WordPress Configuration 
+# Step 10. WordPress Configuration 
 
 Setup WordPress Environment : 
 
 Step 10.a Install  httpd php php-mysqlnd services
 
- # sudo yum install httpd php php-mysqlnd
+ - sudo yum install httpd php php-mysqlnd
 
 Step 10.b Restart and enable httpd php php-mysqlnd services
  
- # sudo systemctl restart php-fpm.service httpd.service
- #  sudo systemctl enable php-fpm.service httpd.service
+ - sudo systemctl restart php-fpm.service httpd.service
+ - sudo systemctl enable php-fpm.service httpd.service
 
 Step 10.c : Install WordPress:
 
- # wget https://wordpress.org/wordpress-6.0.tar.gz
+ - wget https://wordpress.org/wordpress-6.0.tar.gz
 
 Step 10.d : Extract and copy to Apache document root and set proper Apache permission.
  
