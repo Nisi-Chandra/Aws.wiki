@@ -28,7 +28,7 @@ Step 6 : Adding Additional HTTP Port 80 Listener
 Step 7 : Managing 443 Rules
 Step 8 : Route53 Alias Setup
 
-## II. Version 2 Deployment :
+# II. Version 2 Deployment :
 
 Step 9 : Create a Launch configuration.
 Step 10 : Create an Autoscaling Group
@@ -37,7 +37,7 @@ Step 12 : Attaching Target group to the Autoscaling group
 Step 13 : Managing 443 Rules
 
 
-## III. Version 3 Deployment :
+# III. Version 3 Deployment :
 
 Step 14 : Create a Launch configuration.
 Step 15 : Create an Autoscaling Group
