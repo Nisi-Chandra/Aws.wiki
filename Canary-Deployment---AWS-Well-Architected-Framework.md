@@ -6,15 +6,15 @@ Canary deployment is a technique to reduce the risk of introducing a new softwar
 
 Similar to a BlueGreenDeployment ,  In blue-green deployment you serve the current application version on one half of your environment (Blue) and deploy your new application to the other (Green) without affecting the blue environment. In canary deployment we can introduce the new software revision of the application to a small set of users before making it available to everyone , so that you could test the new version of application with your beta users before rolling it out to larger audience.  
 
- A classic load balancer and Network load balancers are Layer 4 load balancers in which it routs the traffic to attached instances port through on the Load balancers ports based on the receiving TCP Packet source/destination port in a routing algorithm say round robin fashion. 
+ A classic load balancer and Network load balancers are Layer 4 load balancers in which the traffics are routed to the attached instances port through the Load balancers ports, based on the receiving TCP Packet [source/destination port].
 
-An Application load balancer works based on HTTP/HTTPS layer 7 Inspection at the OSI application layer. An application load balancer will take routing decisions based on the value in the HTTP/HTTPS request headers, message content, URL type etc. To enable canary deployment, we wanted to route traffic to different instances based on the header value received from the client
+An Application load balancer works based on HTTP/HTTPS layer 7 Inspection. An application load balancer will take routing decisions based on the value in the HTTP/HTTPS request headers, message content, URL type etc. To enable canary deployment, we wanted to route traffic to different instances based on the host header value received from the client.
 
-Here in this article I will show, how to set up a canary deployment using application load balancer. : 
+Here in this article I will show, how to set up a canary deployment using application load balancer: 
 
 Lets see how this can be done with an example.
 
-Here whole process has been explained in  sections as Website Version 1, website version2, Website version 3 deployments.
+Here whole process has been explained in sections as Website Version 1 Deployment , website version2 Deployment and Website version 3 deployment.
 
 
 # I . Version 1 Deployment :
