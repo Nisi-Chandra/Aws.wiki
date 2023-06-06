@@ -68,7 +68,7 @@ Now we will see some of the use case scenarios with EBS volumes management :
  
 # Use case : 1 
 
-Use case : 1  Mount the Apache document root directory /var/www/html folder to an additional 1 GB EBS Volume.
+##  Mount the Apache document root directory /var/www/html folder to an additional 1 GB EBS Volume.
 
 ![EC2-image-1](https://github.com/Nisi-Chandra/Aws/assets/134756912/fb32d8df-1a06-4306-a4b0-206f99b26c07)
 
