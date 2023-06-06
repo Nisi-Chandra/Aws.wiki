@@ -158,10 +158,9 @@ In Aws, we can expand the EBS volume size online. The volume size can be expande
 
 Also we need to aware that in AWS console, there is no provision to shrink the EBS volume size. 
 
-## Important note : During the disk expansion, we need to keep in mind that, the once a disk has been expanded, it will be locked for next 6 hours time for any further expansions. We can not do any expansion processes within the 6 hours time.
+## Important note : During the disk expansion, we need to keep in mind that, once the disk is expanded, it will be locked for next 6 hours time for any further expansions. We can not do any expansion operations within the 6 hours time.
 
-As this is the Aws default option, we need to make sure that, we are expanding the disk to the required size during the initial expansion.  
-Here we are increasing the EBS volume size from 1 GB to 2 GB.
+As this is the Aws default setup, we have to make sure that, we are expanding the disk to the required size during the initial expansion.  
 
 A pictorial representation of EBS volume, Partition and Filesystem of 1 GB.
 
@@ -169,13 +168,11 @@ A pictorial representation of EBS volume, Partition and Filesystem of 1 GB.
 
 ## Increasing the EBS volume size from 1 GB to 2 GB.
 
-Steps : 1 
- 
-In Aws console,  Elastic Block Store >> "Volume" you may identify the additional volume created "webserver-docroot". Right click , you may find the Modify Volume option 
+Steps  1 :  In Aws console,  Elastic Block Store >> "Volume" you may identify the additional volume created "webserver-docroot". Right click , you may find the Modify Volume option 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6cb36fb6-7ad4-425c-842a-a212e8bc7b31)
 
-You may change the volume size from 1 GB to 2 GB and click on Modify option.
+Steps 2 : You may change the volume size from 1 GB to 2 GB and click on Modify option.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4cdbdced-43e0-4855-a696-4dc40e8f6bcd)
 
@@ -183,7 +180,7 @@ After you increase the size of an EBS volume  you must use file system–specifi
 
 To extend a file system on Linux we need to extend the partition first then the filesystem.
 
-Click on modify and proceed further.
+Steps 3 : Click on modify and proceed further.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b6993777-c580-44ff-8737-b429a2965aca)
 
@@ -191,13 +188,13 @@ Now once you check the disk details, we can see that the disk size is increased.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/67e76575-1cbf-4467-adea-6986809789a8)
 
-Now we need to expand the partition size :  
+Steps 4 : Now we need to expand the partition size :  
 
 To extend the partition, we need to use the growpart command and specify the partition to extend.
 
 sudo growpart /dev/xvdf   1
 
-We can see that the disk size ( from amazon panel)  and partition size ( using growpart command ) are expanded to 2 GB. The disk usage df -h output is still showing 1 GB of size. 
+We can see that the disk size ( from amazon console) and partition size ( using growpart command ) are expanded to 2 GB. The disk usage df -h output is still showing 1 GB of size. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/827ce421-c355-4ad2-9af5-6a035dd6bc43)
 
@@ -205,52 +202,51 @@ We need to note that the df -h output always shows the filesystem size. So now w
 
 Since the EBS volume contain data, we can not use reformat disk option, as it will wipe out all the data in the drive. In order to decide the filesystem expansion,  we need to know the filesystem type.
 
-Filesytem type can be viewed using below command.
+Steps 5 :Filesytem type can be viewed using below command.
 
  sudo lsblk -f
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7c3b8f7d-2f4c-43c0-8e0c-bb7b16fc3fce)
 
-In order to increase the ext4 filesystem, we need to use "resize2fs" command. 
+Steps 6 :In order to increase the ext4 filesystem, we need to use "resize2fs" command. 
 
 After resize2fs command, we can see that the disk space has been expanded. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6e3319ea-59f4-4e9f-8e27-8f78973cd179)
 
-Use case : 2 
+# Use case : 2 
 
-Root volume expansion.
+## Root volume expansion.
 
 Here, we are considering increasing webserver instance root volume 8 GB to 10 GB.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b144c8c7-0262-47b7-801e-82f1aa371e0a)
 
-
-First of all, we need to identify the webserver instance root volume from EC2 console >> EBS Block Store >> volume section. There will be multiple 8 GiB root volumes available under volume section based on the instances you have in your EC2 console >> Instances.
+Step 1 : First of all, we need to identify the webserver instance root volume from EC2 console >> EBS Block Store >> volume section. There will be multiple 8 GiB root volumes available under volume section based on the instances you have in your EC2 console >> Instances.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/95336ea9-2ea3-4f15-ada6-6a49610dea54)
 
-We can find the root volume of Ec2 Instance from Instance >> Select Webserver Instance >> Storage Section >> Identify the Volume ID for "/dev/xvda" device.
+Step 2 : We can find the root volume of Ec2 Instance from Instance >> Select Webserver Instance >> Storage Section >> Identify the Volume ID for "/dev/xvda" device.
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1ab111bf-2a71-4425-ade0-1f02a1e0dc7f)
 
-Once we click on that volume ID, we can directly move to that particular root volume to mange it. Now right click, you may see modify volume option.
+Step 3 : Once we click on that volume ID, we can directly move to that particular root volume to mange it. Now right click, you may see modify volume option.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c18c4cbb-070d-40d2-b935-3ed23ef57b6c)
 
-Now we can update the required disk size 10 GB and click on modify to upgrade the disk.
+Step 4 : Now we can update the required disk size 10 GB and click on modify to upgrade the disk.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/57062d52-18d0-42e0-8e19-114bd237299c)
 
-Now the disk has been modified from amazon console.
+Step 5: Now the disk has been modified from amazon console.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5e0ab667-c705-4b2a-9826-eee65ab3fbc7)
 
-We can verify the same from the server as below :
+Step 6 : We can verify the same from the server as below :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5c3c1922-8cfc-4241-9e5f-038211ff35f5)
 
-The next action is to extend the partition /dev/xvda1 
+Step 7 : The next action is to extend the partition /dev/xvda1 
 
 As we done before, the partition can be resized using growpart command.
 
@@ -258,9 +254,9 @@ sudo growpart /dev/xvda 1
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6dc1b81c-2422-4dee-a586-44abb14a115e)
 
-Now we need to extend the filesystem. It is always recommended to check and confirm the filesystem type before proceeding with filesystem expansions.
+Step 8 : Now we need to extend the filesystem. It is always recommended to check and confirm the filesystem type before proceeding with filesystem expansions.
 
-Here we can check the filesystem type using lsblk -f command :
+ Here we can check the filesystem type using lsblk -f command :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/48d9b556-78b4-4b26-be9c-b34612fa01e5)
 
@@ -277,9 +273,9 @@ Here / is the mount point of /sda1 partition.
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9d34ff8a-ef05-4f27-b150-d8605d5e325d)
 
 
-Special Use case 3 : 
+# Special Use case 3 : 
 
-Decreasing Additional Volume size from 2 GB to 1 GB:
+## Decreasing Additional Volume size from 2 GB to 1 GB:
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c707bfc2-0163-432d-b945-e649057665f1)
 
@@ -289,13 +285,13 @@ We can have a look on this tricky method :
 
 Here we are reducing the 2 GB volume to 1 GB size.
 
-1. Create a new volume : 
+Step 1 : Create a new volume : 
 
 We can create the additional 1 GB volume from EC12 console >> Elastic Block Store >> Create Volume
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4d487ef5-b4e4-4fcc-883a-15f74514fd28)
 
-2. Now we need to attach this 1 GB volume to the instance webserver.
+Step 2 :  Now we need to attach this 1 GB volume to the instance webserver.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/47682f1c-bd16-4317-8a29-e3bc798c6980)
  
@@ -309,7 +305,7 @@ We can see that  a new volume of 1 Gb size "xvdg" has been attached to the insta
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6c487f4f-6ebe-498b-9376-c5d0ec59c633)
 
-3. partition the disk
+Step 3 : Partition the disk
 
 We need to partition the /dev/xvdg disk  : 
 
@@ -321,44 +317,44 @@ The partition has been created.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3f71e3e1-acb7-46e2-9bc4-94730781fbf4)
 
-4. /dev/xvdg Disk formatting 
+Step 4 :  Disk formatting of /dev/xvdg 
 
 sudo mkfs -t ext4 /dev/xvdg1
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8ad14792-6d98-4eb5-8568-19101a03d635)
 
-5. Mount the /dev/xvdg to temporary mount point /mnt
+Step 5 : Mount the /dev/xvdg to temporary mount point /mnt
 
 sudo mount /dev/xvdg1 /mnt
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/14f723ff-482f-43d4-872f-5993b266213f)
 
-6. Copy the data in the additional volume 2 Gb to /mnt
+Step 6 : Copy the data in the additional volume 2 Gb to /mnt
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/09ef4a2b-b852-478f-b821-bd2868b1cbbe)
 
-7. Stop HTTP service as the /var/www/html/ and /mnt/ data to keep in sync.
+Step 7 :  Stop HTTP service as the /var/www/html/ and /mnt/ data to keep in sync.
 
 sudo systemctl stop httpd.service
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/281dada6-66ac-4af0-8a55-2cd766d39033)
 
-8. Unmount /mnt and /xvdf1 (2gb drive).
+Step 8 :  Unmount /mnt and /xvdf1 (2gb drive).
 
  sudo unmount /dev/xvdf1
  sudo unmount /mnt
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3c9f5a66-bb6c-4639-8f77-40ac9a6d2d6d)
 
-9 Mount /dev/xvdg1 permanently to /var/www/html/ from fstab
+Step 9 :  Mount /dev/xvdg1 permanently to /var/www/html/ from fstab
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1b44e06b-e7e1-47ff-85b9-8eb3070d91f7)
 
-!0. Now we need to mount  /dev/xvdg1 
+Step !0 :  Now we need to mount  /dev/xvdg1 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c18a3675-4bb4-40af-8861-fab71eb1d013)
 
-11. Now we no longer require 2 Gb volume "webserver-docroot", so that we can "detach" and then "delete" the volume from "Volumes" Section of AWS console.
+Step 11 :  Now we no longer require 2 Gb volume "webserver-docroot", so that we can "detach" and then "delete" the volume from "Volumes" Section of AWS console.
 
 Detach : 
 
@@ -369,8 +365,7 @@ Delete :
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/385f7aa0-1d39-4a89-97cc-ba361e1a9588)
 
 
-By following the above method, we can reduce the disk of EBS volume. Here we confirmed that the data has been copied from 2 GB EBS volume to 1 GB volume successfully.
-
+By following the above method, we can reduce the disk size of EBS volume.
 
  
 
