@@ -1,0 +1,301 @@
+Amazon Elastic Block Store (EBS) and Amazon Elastic File System (EFS) are the two major disk management services provided by Amazon Web services (AWS).
+ 
+# Amazon Elastic Block Store (EBS):
+
+Amazon Elastic Block Store (EBS) is a block-level storage service provided by Amazon Web Services (AWS). It offers persistent and durable block storage volumes that can be attached to Amazon EC2 instances. EBS volumes provide storage for applications, databases, and operating systems, similar to a traditional hard drive.
+
+
+Elastic Volumes is a main key feature of EBS volumes. With Elastic Volumes, we can dynamically resize EBS volumes without stopping the associated EC2 instance. This allows us to easily increase or decrease storage capacity as per the customer changing needs, providing flexibility and cost optimization.
+
+Here  I will explain some use case scenarios with  EBS volumes management.
+
+
+Increase root volume :
+
+The root EBS volume is the volume created with the instance during the instance launch. Root volume contain OS and applications normally live. We can increase the root volume and additional volume online. Amazon does not provide support for reducing the  EBS volume
+
+certain case scenarios , where the customer request for increase or decrease in EBS additional volume and root volume size .
+
+First of all, we are going to create and EC2 Instance with 8 GB root volume and 10 GB additional volume.
+
+1. Create an EC2 Instance
+
+IN AWS console, Under Instances >> Create Instances:
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8d56de8c-ce2d-4ea1-9f9f-217e32ab11ea)
+
+Creating the Instance named :Webserver 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cdf35c87-a4bf-4f78-a33a-ba1648431e22)
+
+Application and OS image : Default Amazon Linux Image 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7e04ddac-130c-425b-969f-2ebc0e219c44)
+
+Instance type : t2.micro
+
+Key Pair : We need to provide the key pair to Amazon EC2 when we create the instance, and then use that key pair to authenticate when you connect to the instance. Create a new key pair or use the existing key pair.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e3c3bb82-44cc-4d34-8a8c-5658e2c8b94a)
+
+Storage : Default  8 Gb root volume
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b84b1403-5930-464c-a7e7-697cfe7b0531)
+
+Provide a user data script to install httpd service in the instance and enable the same. The click on Launch configuration.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1f44f6c9-cc8b-40bc-a2ee-0af9877e3a8c)
+
+Now the Instance has been launched. We can verify the instance Apache installation using public DNS name. We will get the Default page "It Works"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/774c6cf5-e19d-4169-99d0-478ca9828da8)
+
+The created EC2 Instance has the disk structure as shown in the below picture.
+
+It has a xvda 8 GB disk [Root EBS volume ] and it has 3 partitions, in that xvda1 is mounted to / partition. The / partition contain all the OS related all files.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b72ec06e-a16e-4249-b782-84593ffe8164)
+
+Now we will see the Disk Management of this EC2 Instance : 
+
+Use cases : 
+
+Use case : 1 Mount the Apache document root directory /var/www/html folder to an additional 1 GB EBS Volume.
+
+![EC2-image-1](https://github.com/Nisi-Chandra/Aws/assets/134756912/fb32d8df-1a06-4306-a4b0-206f99b26c07)
+
+Here, we will be adding an additional 1 GB EBS Volume to the Instance and mounting Apache Document root separately to it.
+
+The EC2 instance and the EBS volume storage server [ from where the EBS  volume storage created for the instance] are from the same Availability Zone. Here note that, we need to add the additional 1 GB volume to the instance also from the same Availability Zone.
+ 
+ Now we confirm the Availability Zone where the Instance has been launched. : ap-south-1a ; Mumbai Region. 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/edcaf13e-30a5-402d-9052-6c89dfd2865a)
+
+Now we can create the additional 1 GB volume :
+
+You may find the Disk creating option "Volume" Under Elastic Block Store Option Available under EC2 Console.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/aa1b9c87-c94c-4a04-8a89-dbb668595f83)
+
+The existing Instance root volumes will be displayed over there. Click on "Create Volume" to create the volume.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/460e7617-b173-437c-8d24-d767b0a54a57)
+
+ Volume type : Default Option : General Purpose SSD (gp2) . General Purpose SSD (gp2 and gp3) volumes support a minimum size of 1 GiB and a maximum size of 16 TiB (16,384 GiB).
+
+ Size : 1 GB
+
+ Availability Zone : ap-south-1a
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4f4082e9-5961-46c3-8986-bda469a52566)
+
+ Tag : Name : Webserver-docroot. Tags are a good way to organize and display AWS resources in the AWS Management Console.
+ 
+Click on create
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3945e441-ee14-4334-9d97-fedd942f9eef)
+
+Now the 1 GB Volume has been created; and it is not connected to any instances.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/47c5a04b-6e37-4e49-95f2-250172f728b4)
+
+The next step is to attach the 1 GB additional Volume to the instances webserver we created.
+
+Right click on the new Volume created and click on Attach Volume.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f0653032-78f3-47d8-8e64-0cd1972342a2)
+
+In the Instance section, Select the Instance "Webserver" from the dropdown options. 
+
+Device Name : Default : /dev/sdf : AWS Recommended device names for Linux: /dev/sda1 for root volume. /dev/sd[f-p] for data volumes.
+
+Then Click on Attach Volume.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4407c93a-ca5f-40bf-85a8-7a9eefe10c18)
+
+Now the volume will be attached to the instance. We can check the same by lsblk command:
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b70005bd-67f4-4ce7-8edf-6ffea29d43da)
+
+Now we will need to partition the attached drive xvdf:
+
+ sudo fdisk /dev/xvdf : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b640bb06-f38f-4c93-9e9c-50eccad71a50)
+
+Formatting the drive /dev/xvdf1 :
+
+sudo mkfs -t ext4 /dev/xvdf1
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/345d94c7-d242-4d23-abc3-89a47b950876)
+
+ Mounting the drive : /dev/xvdf1
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9ec5a24c-4501-46f7-a411-7f9d46f68e96)
+
+The disk usage check :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8b3541de-0c7b-4d93-b1ae-9115fd016931)
+
+Now we have added 1 GB additional volume to an EC2 Instance and mounted /var/www/html to that volume.
+
+Use case 2
+
+Increasing additional volume size :
+
+We can only expand the EBS volume size online. We can increase the volume size when the disk is on live. We can not shrink the EBS volume size. 
+
+Important note : During the disk expansion, we need to note that , the once a disk is expanded it will be locked for 6 hours time for further expansions.
+So we need to make sure that we are expanding the disk to required size. We can not expand the disk with in 6 hours time
+
+Here we are increasing the EBS volume size from 1 GB to 2 GB.
+
+A pictorial representation of EBS volume, Partition and Filesystem of 1 GB.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e1f339cd-db59-4a43-a5ea-41120a3dc292)
+
+Steps : 1 
+ 
+In Aws console,  Elastic Block Store >> "Volume" you may identify the additional volume created "webserver-docroot". Right click , you may find the Modify Volume option 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6cb36fb6-7ad4-425c-842a-a212e8bc7b31)
+
+You may change the volume size from 1 GB to 2 GB and click on Modify option.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4cdbdced-43e0-4855-a696-4dc40e8f6bcd)
+
+After you increase the size of an EBS volume  you must use file system–specific commands to extend the file system to the new, larger size. You can do this as soon as the volume enters the optimizing state.
+
+To extend a file system on Linux we need to extend the partition first then the filesystem.
+
+Click on modify and proceed further.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b6993777-c580-44ff-8737-b429a2965aca)
+
+Now once you check the disk details, we can see that the disk size is increased. But not the filesystem and data (df -h) 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/67e76575-1cbf-4467-adea-6986809789a8)
+
+Now we need to expand the partition size :  
+
+To extend the partition, we need to use the growpart command and specify the partition to extend.
+
+sudo growpart /dev/xvdf   1
+
+We can see that the disk size ( from amazon panel)  and partition size ( using growpart  command ) are expanded to 2 GB. The disk usage df -h output is still showing 1 GB of size. 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/827ce421-c355-4ad2-9af5-6a035dd6bc43)
+
+We need to note that the df -h output always shows the filesystem size. So now we need to increase the filesystem size. 
+
+Since the EBS volume contain data, we can not use reformat disk option, as it will wipe out all the data in the drive. In order to decide the filesystem expansion,  we need to know the filesystem type.
+
+Filesytem type can be viewed using below command.
+
+ sudo lsblk -f
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7c3b8f7d-2f4c-43c0-8e0c-bb7b16fc3fce)
+
+In order to increase the ext4 filesystem, we need to use "resize2fs" command. 
+
+After resize2fs command, we can see that the disk space has been expanded. 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6e3319ea-59f4-4e9f-8e27-8f78973cd179)
+
+Use case : 2 
+
+Root volume expansion.
+
+Here, we are considering increasing webserver instance root volume 8 GB to 10 GB.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b144c8c7-0262-47b7-801e-82f1aa371e0a)
+
+
+First of all, we need to identify the webserver instance root volume from EC2 console >> EBS Block Store >> volume section. There will be multiple 8 GiB root volumes available under volume section based on the instances you have in your EC2 console >> Instances.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/95336ea9-2ea3-4f15-ada6-6a49610dea54)
+
+We can find the root volume of Ec2 Instance from Instance >> Select Webserver Instance >> Storage Section >> Identify the Volume ID for "/dev/xvda" device.
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1ab111bf-2a71-4425-ade0-1f02a1e0dc7f)
+
+Once we click on that volume ID, we can directly move to that particular root volume to mange it. Now right click, you may see modify volume option.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c18c4cbb-070d-40d2-b935-3ed23ef57b6c)
+
+Now we can update the required disk size 10 GB and click on modify to upgrade the disk.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/57062d52-18d0-42e0-8e19-114bd237299c)
+
+Now the disk has been modified from amazon end.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5e0ab667-c705-4b2a-9826-eee65ab3fbc7)
+
+ The next action is to extend the partition and filesystem.
+
+4:23
+
+
+
+
+
+
+ 
+
+
+
+
+ 
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# Amazon Elastic File System (EFS):
+
+Amazon Elastic File System (EFS) is a scalable and fully managed file storage service provided by Amazon Web Services (AWS). It offers shared file storage that can be accessed concurrently by multiple Amazon EC2 instances and on-premises servers.
+
+Here are the key features of Amazon EFS:
+
+Scalability: EFS automatically scales storage capacity and throughput as you add and remove files, without the need to provision or manage the underlying infrastructure. It can handle a virtually unlimited number of concurrent connections and offers consistent low-latency performance.
+
+Shared File System: Multiple EC2 instances and servers can access the same EFS file system simultaneously. This makes it suitable for applications that require shared access to files, such as content management systems, web serving, development environments, and data analytics.
+
+Compatibility and Access: EFS supports the Network File System version 4 (NFSv4) protocol, which is a widely used file system protocol. You can mount EFS file systems on EC2 instances running Linux, Windows, or macOS, as well as on-premises servers.
+
+Durability and Availability: EFS is designed to provide high durability and availability. It automatically replicates data across multiple Availability Zones within an AWS region, ensuring that your files are protected against hardware failures. It also provides built-in data redundancy and fault tolerance.
+
+Performance Modes: EFS offers two performance modes to optimize performance for different workloads:
+
+General Purpose Mode: It balances performance and cost for a wide range of applications and is suitable for most workloads.
+Max I/O Mode: It is designed for applications that require higher levels of aggregate throughput and operations per second.
+Lifecycle Management: EFS provides lifecycle management features that allow you to automatically optimize storage costs. You can define lifecycle policies to move files to lower-cost storage classes based on access patterns, reducing storage costs while still maintaining accessibility.
+
+Security and Encryption: EFS supports encryption at rest and in transit. You can encrypt your data using AWS Key Management Service (KMS) and control access to your file system using AWS Identity and Access Management (IAM) policies.
+
+Amazon EFS is a highly reliable and scalable file storage solution that simplifies the management of shared storage across multiple instances. It eliminates the need for managing file servers or dealing with capacity planning, allowing you to focus on your applications.
+EBS and EFS serve different use cases. EBS is typically used for block-level storage requirements, such as boot volumes for EC2 instances and database storage. On the other hand, EFS is suitable for applications that require shared file storage, like content management systems, web servers, and big data analytics.
+
+It's important to choose the right service based on your specific requirements and workload characteristics to optimize performance and cost.
