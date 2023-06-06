@@ -1,78 +1,86 @@
-Amazon Elastic Block Store (EBS) and Amazon Elastic File System (EFS) are the two major disk management services provided by Amazon Web services (AWS).
+# Introduction :
+
+Amazon Elastic Block Store (EBS) is an easy-to-use, scalable, high-performance block-storage service designed for Amazon Elastic Compute Cloud (Amazon EC2). It is a major disk management service provided by Amazon Web services (AWS).
  
 # Amazon Elastic Block Store (EBS):
 
 Amazon Elastic Block Store (EBS) is a block-level storage service provided by Amazon Web Services (AWS). It offers persistent and durable block storage volumes that can be attached to Amazon EC2 instances. EBS volumes provide storage for applications, databases, and operating systems, similar to a traditional hard drive.
 
+Elastic Volumes is the main key feature of EBS volumes. With Elastic Volumes, we can dynamically resize EBS volumes without stopping the associated EC2 instance. This allows us to easily increase or decrease storage capacity as per the customer changing needs, providing flexibility and cost optimization.
 
-Elastic Volumes is a main key feature of EBS volumes. With Elastic Volumes, we can dynamically resize EBS volumes without stopping the associated EC2 instance. This allows us to easily increase or decrease storage capacity as per the customer changing needs, providing flexibility and cost optimization.
+# EBS root volume 
 
-Here  I will explain some use case scenarios with  EBS volumes management.
+The "root EBS volume" is the volume created along with the Ec2 instance during instance launch time. Root volume contain OS and application files. We can increase the root volume and additional volume online.  Please note that Amazon does not provide support for reducing the EBS volume.
 
+# Instance Creation : 
 
-Increase root volume :
-
-The root EBS volume is the volume created with the instance during the instance launch. Root volume contain OS and applications normally live. We can increase the root volume and additional volume online. Amazon does not provide support for reducing the  EBS volume
-
-certain case scenarios , where the customer request for increase or decrease in EBS additional volume and root volume size .
-
-First of all, we are going to create and EC2 Instance with 8 GB root volume and 10 GB additional volume.
+First of all, we are going to create an EC2 Instance "webserver" with 8 GB root volume.
 
 1. Create an EC2 Instance
 
-IN AWS console, Under Instances >> Create Instances:
+Step 1 : IN AWS console, Under Instances >> Create Instances:
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8d56de8c-ce2d-4ea1-9f9f-217e32ab11ea)
 
-Creating the Instance named :Webserver 
+Step 2 : Creating the Instance named : Webserver 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cdf35c87-a4bf-4f78-a33a-ba1648431e22)
 
-Application and OS image : Default Amazon Linux Image 
+Step 3 : Application and OS image : Default Amazon Linux Image 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7e04ddac-130c-425b-969f-2ebc0e219c44)
 
-Instance type : t2.micro
+Step 4 : Instance type : t2.micro
 
-Key Pair : We need to provide the key pair to Amazon EC2 when we create the instance, and then use that key pair to authenticate when you connect to the instance. Create a new key pair or use the existing key pair.
+Step 5 : Key Pair : We need to provide the key pair to Amazon EC2 when we create the instance, and then use that key pair to authenticate when you connect to the instance. Create a new key pair or use the existing key pair.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e3c3bb82-44cc-4d34-8a8c-5658e2c8b94a)
 
-Storage : Default  8 Gb root volume
+Step 6 : Storage : Default  8 Gb root volume
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b84b1403-5930-464c-a7e7-697cfe7b0531)
 
-Provide a user data script to install httpd service in the instance and enable the same. The click on Launch configuration.
+Step 7 : Provide a user data script to install httpd service in the instance and enable the same. The click on Launch configuration.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1f44f6c9-cc8b-40bc-a2ee-0af9877e3a8c)
 
-Now the Instance has been launched. We can verify the instance Apache installation using public DNS name. We will get the Default page "It Works"
+Step 8 : Now the Instance has been launched. We can verify the instance Apache installation using public DNS name. We will get the Default page "It Works". We can also put a sample website contents in /var/www/html folder and access the public DNS name to display the website. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/774c6cf5-e19d-4169-99d0-478ca9828da8)
 
+Step 9 : Website files uploaded to /var/www/html folder : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2a729e73-3e21-4107-af9b-b297a8420d0b)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e474f05d-2e5b-4c2b-bcb8-4f86adc76707)
+
+Step 10 : Disk structure 
+
 The created EC2 Instance has the disk structure as shown in the below picture.
 
-It has a xvda 8 GB disk [Root EBS volume ] and it has 3 partitions, in that xvda1 is mounted to / partition. The / partition contain all the OS related all files.
+It has a xvda 8 GB disk [Root EBS volume ] and 3 partitions ; in that xvda1 is mounted to / partition. The / partition contains all the OS and application related files.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b72ec06e-a16e-4249-b782-84593ffe8164)
 
-Now we will see the Disk Management of this EC2 Instance : 
+# Use Case Scenarios :
 
-Use cases : 
+Now we will see some of the use case scenarios with EBS volumes management : 
+ 
+# Use case : 1 
 
-Use case : 1 Mount the Apache document root directory /var/www/html folder to an additional 1 GB EBS Volume.
+Use case : 1  Mount the Apache document root directory /var/www/html folder to an additional 1 GB EBS Volume.
 
 ![EC2-image-1](https://github.com/Nisi-Chandra/Aws/assets/134756912/fb32d8df-1a06-4306-a4b0-206f99b26c07)
 
 Here, we will be adding an additional 1 GB EBS Volume to the Instance and mounting Apache Document root separately to it.
 
-The EC2 instance and the EBS volume storage server [ from where the EBS  volume storage created for the instance] are from the same Availability Zone. Here note that, we need to add the additional 1 GB volume to the instance also from the same Availability Zone.
- 
- Now we confirm the Availability Zone where the Instance has been launched. : ap-south-1a ; Mumbai Region. 
+The EC2 instance and the EBS volume storage server [ from where the EBS  volume storage created for the instance] are should be in the same Availability Zone. Here note that, we need to add the additional 1 GB volume to the instance ; from the same Availability Zone.
+
+Step 1 : Confirm the Availability Zone where the Instance has been launched. : ap-south-1a ; Mumbai Region. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/edcaf13e-30a5-402d-9052-6c89dfd2865a)
 
-Now we can create the additional 1 GB volume :
+Step 2 : Create the additional 1 GB volume :
 
 You may find the Disk creating option "Volume" Under Elastic Block Store Option Available under EC2 Console.
 
@@ -82,78 +90,84 @@ The existing Instance root volumes will be displayed over there. Click on "Creat
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/460e7617-b173-437c-8d24-d767b0a54a57)
 
- Volume type : Default Option : General Purpose SSD (gp2) . General Purpose SSD (gp2 and gp3) volumes support a minimum size of 1 GiB and a maximum size of 16 TiB (16,384 GiB).
+Step 2 :  Volume type : Default Option : General Purpose SSD (gp2) . General Purpose SSD (gp2 and gp3) volumes support a minimum size of 1 GiB and a maximum size of 16 TiB (16,384 GiB).
 
- Size : 1 GB
+Step 3 : Size : 1 GB
 
- Availability Zone : ap-south-1a
+Step 4 : Availability Zone : ap-south-1a
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4f4082e9-5961-46c3-8986-bda469a52566)
 
- Tag : Name : Webserver-docroot. Tags are a good way to organize and display AWS resources in the AWS Management Console.
+Step 5 : Tag : Name : Webserver-docroot . Tags are a good way to organize and display AWS resources in the AWS Management Console.
  
-Click on create
-
+Step 6: Click on create
+ 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3945e441-ee14-4334-9d97-fedd942f9eef)
 
 Now the 1 GB Volume has been created; and it is not connected to any instances.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/47c5a04b-6e37-4e49-95f2-250172f728b4)
 
-The next step is to attach the 1 GB additional Volume to the instances webserver we created.
+The next step is to attach the 1 GB additional Volume to the instances "webserver" we created.
 
-Right click on the new Volume created and click on Attach Volume.
+Step 7: Right click on the new Volume created and click on Attach Volume.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f0653032-78f3-47d8-8e64-0cd1972342a2)
 
-In the Instance section, Select the Instance "Webserver" from the dropdown options. 
+Step 8 : In the Instance section, Select the Instance "Webserver" from the dropdown options. 
 
-Device Name : Default : /dev/sdf : AWS Recommended device names for Linux: /dev/sda1 for root volume. /dev/sd[f-p] for data volumes.
+Step 9 : Device Name : Default : /dev/sdf : AWS Recommended device names for Linux: /dev/sda1 for root volume. /dev/sd[f-p] for data volumes.
 
-Then Click on Attach Volume.
+Step 10 : Then Click on Attach Volume.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4407c93a-ca5f-40bf-85a8-7a9eefe10c18)
 
-Now the volume will be attached to the instance. We can check the same by lsblk command:
+Step 11 : Now the volume will be attached to the instance. We can check the same by lsblk command:
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b70005bd-67f4-4ce7-8edf-6ffea29d43da)
 
-Now we will need to partition the attached drive xvdf:
+Step 12 : Next, we will need to partition the attached drive xvdf:
 
- sudo fdisk /dev/xvdf : 
+ Command : sudo fdisk /dev/xvdf 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b640bb06-f38f-4c93-9e9c-50eccad71a50)
 
-Formatting the drive /dev/xvdf1 :
+Step 13 : Formatting the drive /dev/xvdf1 :
 
-sudo mkfs -t ext4 /dev/xvdf1
+ Command : sudo mkfs -t ext4 /dev/xvdf1
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/345d94c7-d242-4d23-abc3-89a47b950876)
 
- Mounting the drive : /dev/xvdf1
+Step 14 : Mounting the drive : /dev/xvdf1
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9ec5a24c-4501-46f7-a411-7f9d46f68e96)
 
-The disk usage check :
+Step 15 : Verify the disk usage :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8b3541de-0c7b-4d93-b1ae-9115fd016931)
 
 Now we have added 1 GB additional volume to an EC2 Instance and mounted /var/www/html to that volume.
 
-Use case 2
+# Use case 2
 
-Increasing additional volume size :
+## Increasing additional volume size :
 
-We can only expand the EBS volume size online. We can increase the volume size when the disk is on live. We can not shrink the EBS volume size. 
+Here we are increasing the EBS volume size from 1 GB to 2 GB.
 
-Important note : During the disk expansion, we need to note that , the once a disk is expanded it will be locked for 6 hours time for further expansions.
-So we need to make sure that we are expanding the disk to required size. We can not expand the disk with in 6 hours time
+In Aws, we can expand the EBS volume size online. The volume size can be expanded, when the disk is in use. 
 
+Also we need to aware that in AWS console, there is no provision to shrink the EBS volume size. 
+
+## Important note : During the disk expansion, we need to keep in mind that, the once a disk has been expanded, it will be locked for next 6 hours time for any further expansions. We can not do any expansion processes within the 6 hours time.
+
+As this is the Aws default option, we need to make sure that, we are expanding the disk to the required size during the initial expansion.  
 Here we are increasing the EBS volume size from 1 GB to 2 GB.
 
 A pictorial representation of EBS volume, Partition and Filesystem of 1 GB.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e1f339cd-db59-4a43-a5ea-41120a3dc292)
+
+## Increasing the EBS volume size from 1 GB to 2 GB.
 
 Steps : 1 
  
