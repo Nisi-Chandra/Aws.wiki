@@ -158,7 +158,7 @@ In Aws, we can expand the EBS volume size online. The volume size can be expande
 
 Also we need to aware that in AWS console, there is no provision to shrink the EBS volume size. 
 
-## Important note : During the disk expansion, we need to keep in mind that, once the disk is expanded, it will be locked for next 6 hours time for any further expansions. We can not do any expansion operations within the 6 hours time.
+## Important note : During the disk expansion, we need to keep in mind that, once the disk is expanded, it will be locked for next 6 hours for any further expansions. We can not do any expansion operations within the 6 hours time.
 
 As this is the Aws default setup, we have to make sure that, we are expanding the disk to the required size during the initial expansion.  
 
