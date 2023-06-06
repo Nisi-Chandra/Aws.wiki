@@ -164,7 +164,7 @@ As this is the Aws default setup, we have to make sure that, we are expanding th
 
 A pictorial representation of EBS volume, Partition and Filesystem of 1 GB.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e1f339cd-db59-4a43-a5ea-41120a3dc292)
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5b926198-ea39-40fe-9e1f-bddb059a4fb6)
 
 ## Increasing the EBS volume size from 1 GB to 2 GB.
 
