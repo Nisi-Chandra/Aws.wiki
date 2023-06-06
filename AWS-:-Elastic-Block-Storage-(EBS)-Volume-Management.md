@@ -183,7 +183,7 @@ To extend the partition, we need to use the growpart command and specify the par
 
 sudo growpart /dev/xvdf   1
 
-We can see that the disk size ( from amazon panel)  and partition size ( using growpart  command ) are expanded to 2 GB. The disk usage df -h output is still showing 1 GB of size. 
+We can see that the disk size ( from amazon panel)  and partition size ( using growpart command ) are expanded to 2 GB. The disk usage df -h output is still showing 1 GB of size. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/827ce421-c355-4ad2-9af5-6a035dd6bc43)
 
@@ -228,17 +228,134 @@ Now we can update the required disk size 10 GB and click on modify to upgrade th
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/57062d52-18d0-42e0-8e19-114bd237299c)
 
-Now the disk has been modified from amazon end.
+Now the disk has been modified from amazon console.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5e0ab667-c705-4b2a-9826-eee65ab3fbc7)
 
- The next action is to extend the partition and filesystem.
+We can verify the same from the server as below :
 
-4:23
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5c3c1922-8cfc-4241-9e5f-038211ff35f5)
+
+The next action is to extend the partition /dev/xvda1 
+
+As we done before, the partition can be resized using growpart command.
+
+sudo growpart /dev/xvda 1
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6dc1b81c-2422-4dee-a586-44abb14a115e)
+
+Now we need to extend the filesystem. It is always recommended to check and confirm the filesystem type before proceeding with filesystem expansions.
+
+Here we can check the filesystem type using lsblk -f command :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/48d9b556-78b4-4b26-be9c-b34612fa01e5)
+
+Here the filesystem type is xfs. For xfs filesystem, we should use "xfs_growfs".   We can use resize2fs command for ext2, ext3, ext4  filesystem expansions.
+
+Syntax:
+
+ xfs_growfs [options] mount-point
+
+ Command : sudo xfs_growfs  -d /
+
+Here / is the mount point of /sda1 partition.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9d34ff8a-ef05-4f27-b150-d8605d5e325d)
 
 
+Special Use case 3 : 
+
+Decreasing Additional Volume size from 2 GB to 1 GB:
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c707bfc2-0163-432d-b945-e649057665f1)
+
+Currently there is no option to decrease the volume size from Amazon console. However we can opt for a different method that will result in volume reduction. Sometimes customers attach large size of EBS volume during purchase and often required to  reduce the size as part of cost optimization. We can opt this method to reduce the additional volume disk size of an EC2 instance to reduce the Amazon billing.
+
+We can have a look on this tricky method :
+
+Here we are reducing the 2 GB volume to 1 GB size.
+
+1. Create a new volume : 
+
+We can create the additional 1 GB volume from EC12 console >> Elastic Block Store >> Create Volume
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4d487ef5-b4e4-4fcc-883a-15f74514fd28)
+
+2. Now we need to attach this 1 GB volume to the instance webserver.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/47682f1c-bd16-4317-8a29-e3bc798c6980)
+ 
+Select the Instance "webserver" from Drop down Menu and attach the volume to the Instance. Here the device name displayed in the AWS console is /dev/sdg. here the letter "s" will be replaced with "xv"; so the device name in the instance is /dev/xvdg internally.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f5f2db72-2ee1-4100-b7fd-75f4e0622717)
+
+We can check the attached disk from instance using lsblk command.
+
+We can see that  a new volume of 1 Gb size "xvdg" has been attached to the instance. 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6c487f4f-6ebe-498b-9376-c5d0ec59c633)
+
+3. partition the disk
+
+We need to partition the /dev/xvdg disk  : 
+
+ sudo fdisk /dev/xvdg
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a7fbdc16-227d-4284-aa5a-e950254bbdf9)
+
+The partition has been created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3f71e3e1-acb7-46e2-9bc4-94730781fbf4)
+
+4. /dev/xvdg Disk formatting 
+
+sudo mkfs -t ext4 /dev/xvdg1
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8ad14792-6d98-4eb5-8568-19101a03d635)
+
+5. Mount the /dev/xvdg to temporary mount point /mnt
+
+sudo mount /dev/xvdg1 /mnt
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/14f723ff-482f-43d4-872f-5993b266213f)
+
+6. Copy the data in the additional volume 2 Gb to /mnt
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/09ef4a2b-b852-478f-b821-bd2868b1cbbe)
+
+7. Stop HTTP service as the /var/www/html/ and /mnt/ data to keep in sync.
+
+sudo systemctl stop httpd.service
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/281dada6-66ac-4af0-8a55-2cd766d39033)
+
+8. Unmount /mnt and /xvdf1 (2gb drive).
+
+ sudo unmount /dev/xvdf1
+ sudo unmount /mnt
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3c9f5a66-bb6c-4639-8f77-40ac9a6d2d6d)
+
+9 Mount /dev/xvdg1 permanently to /var/www/html/ from fstab
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1b44e06b-e7e1-47ff-85b9-8eb3070d91f7)
+
+!0. Now we need to mount  /dev/xvdg1 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c18a3675-4bb4-40af-8861-fab71eb1d013)
+
+11. Now we no longer require 2 Gb volume "webserver-docroot", so that we can "detach" and then "delete" the volume from "Volumes" Section of AWS console.
+
+Detach : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/535de688-055b-4272-b744-93f72315d003)
+
+Delete : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/385f7aa0-1d39-4a89-97cc-ba361e1a9588)
 
 
+By following the above method, we can reduce the disk of EBS volume. Here we confirmed that the data has been copied from 2 GB EBS volume to 1 GB volume successfully.
 
 
  
