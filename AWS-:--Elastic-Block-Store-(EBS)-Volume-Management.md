@@ -214,7 +214,7 @@ After resize2fs command, we can see that the disk space has been expanded.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6e3319ea-59f4-4e9f-8e27-8f78973cd179)
 
-# Use case : 2 
+# Use case : 3
 
 ## Root volume expansion.
 
@@ -273,15 +273,15 @@ Here / is the mount point of /sda1 partition.
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9d34ff8a-ef05-4f27-b150-d8605d5e325d)
 
 
-# Special Use case 3 : 
+# Use case 4 : 
 
 ## Decreasing Additional Volume size from 2 GB to 1 GB:
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c707bfc2-0163-432d-b945-e649057665f1)
 
-Currently there is no option to decrease the volume size from Amazon console. However we can opt for a different method that will result in volume reduction. Sometimes customers attach large size of EBS volume during purchase and often required to  reduce the size as part of cost optimization. We can opt this method to reduce the additional volume disk size of an EC2 instance to reduce the Amazon billing.
+In  Amazon console, currently there is no direct option to decrease the volume size. However we can consider a different tricky method that will result in volume reduction. Sometimes customers attach large size of EBS volume during purchase and often required to reduce the size as part of cost optimization.
 
-We can have a look on this tricky method :
+We can have a look on this additional volume decrease method :
 
 Here we are reducing the 2 GB volume to 1 GB size.
 
@@ -363,9 +363,13 @@ Detach :
 Delete : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/385f7aa0-1d39-4a89-97cc-ba361e1a9588)
+ 
+We can opt this method for reducing the additional volume size of an EC2 instance to reduce the Amazon billing.
 
+# Use case 5 : 
 
-By following the above method, we can reduce the disk size of EBS volume.
+We need to keep in mind that currently there is no provision to reduce the root volume size of an instance in AWS.
+
 
 Thank you..!
 Hope it helps..!
