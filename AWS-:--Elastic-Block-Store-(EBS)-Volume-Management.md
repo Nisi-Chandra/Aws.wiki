@@ -40,7 +40,7 @@ Step 6 : Storage : Default  8 Gb root volume
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b84b1403-5930-464c-a7e7-697cfe7b0531)
 
-Step 7 : Provide a user data script to install httpd service in the instance and enable the same. The click on Launch configuration.
+Step 7 : Provide a user data script to install httpd service in the instance and enable the httpd service. Then click on Launch Instance.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1f44f6c9-cc8b-40bc-a2ee-0af9877e3a8c)
 
