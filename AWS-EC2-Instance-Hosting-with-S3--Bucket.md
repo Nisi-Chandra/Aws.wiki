@@ -249,15 +249,9 @@ Apply the Public Bucket access rule to the bucket "projectimages.nisichandra.in"
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f0b36ff7-6e39-4ba7-839f-82df1ea3c322)
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c934b358-3bd3-4df9-a46d-130daf27c6f4)
+
 Now the images are started displaying and while we analyze the Image URL, we can see that the images are lading from S3 bucket "projectimages.nisichandra.in" 
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fdbd1025-b7d1-4ddc-849a-b81fcf270c96)
-
-This way of 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/93b063fe-7eac-485a-88e6-59cc684649b5)
-
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d8a10ff4-19a1-41f8-975c-63377897221e)
-
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f0b75141-ddfb-4b83-8d34-d9dcb85880e3)
 
 
