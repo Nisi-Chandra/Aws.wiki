@@ -10,7 +10,9 @@ Amazon Elastic Compute Cloud (Amazon EC2) provides scalable computing capacity i
 
 S3 stands for “Simple Storage Service.” As the name suggests, S3 is a service provided by AWS for simplified storage. S3 provides web interfaces to store files. Our data files (image files, video files, text files, etc.) are stored as objects within buckets. Buckets serve as containers for objects.
  
-Now In this article, we will see, how can we deploy a website using EC2 Instance and Database on S3 Bucket.
+Now In this article, we will see, how can we deploy a website files hosted on EC2 Instance and Images on S3 Bucket.
+
+We will see the detailed steps here:
 
 # Website Hosting Using EC2
 
