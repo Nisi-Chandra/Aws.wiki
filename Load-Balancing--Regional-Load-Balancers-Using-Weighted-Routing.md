@@ -94,14 +94,20 @@ From AWS console ,Select Ohio Region and Click on target Group .  Provide a name
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f309c809-4057-437a-84a4-54550377c3e7)
 
+Provide the health check details :
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/700c0f3a-6646-4961-92aa-cbc747ab74eb)
+
+Add the instances to Target Group : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/802003f2-89fa-41d9-8ed1-06388b5d0c37)
 
 From AWS console,  Click on target Group . Provide a name for Target Group : "virgina-tg".
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9dcea754-fc9f-42c0-9b2b-92774bab2e80)
- 
+
+ Add the instances to Target Group : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a00d28f3-f505-498b-9c67-d0e887cd2e7b)
 
 
