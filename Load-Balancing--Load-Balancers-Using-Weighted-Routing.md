@@ -205,8 +205,6 @@ We need to provide the fully qualified domain name for the SSL purchase.
 
 We are providing DNS validation as default method of verification
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2ef66a15-1c93-4230-b264-fe58f92875a2)
-
 The Certificate will list with Pending validation Status. We need to Validate the request by clicking create records in Route53. Once the records are added to Route53, the Certificate request will be validated and  the status will changed to "Issued".
 
 Here, I am loading the certificate created for nisichandra.in domain from ACM. This certificate will automatically be added to the listener certificate list.
