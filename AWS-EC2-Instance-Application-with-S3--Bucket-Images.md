@@ -16,8 +16,6 @@ We will see the detailed steps here:
 
 # Step I : Hosting Website Using EC2
 
-# Step 1 : Instance Creation : 
-
 First of all, we are going to create an EC2 Instance "webserver".
 
 Step 1. Create an EC2 Instance
