@@ -1,6 +1,6 @@
 In this article, we will see how to Load balance load balancers in different regions using weighted routing.
 
-# Weighted routing :
+# Route53 Weighted Routing :
 
 Weighted routing helps to associate multiple resources with a single domain name (nisichandra.in or subdomain name (shopping.nisichandra.in) and choose how much traffic is routed to each resource. This can be useful for a variety of purposes, including load balancing and testing new versions of software.
 
