@@ -112,7 +112,7 @@ Now the target group has been created :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c246f7bd-ae4e-46d1-ba0f-9d44fca1b28c)
 
-# Step 4: Create Target group in Ohio Region and North Virginia : 
+# Step 4: Create Target group in North Virginia : 
 
 From AWS console,  Click on target Group . Provide a name for Target Group : "virgina-tg".
 
