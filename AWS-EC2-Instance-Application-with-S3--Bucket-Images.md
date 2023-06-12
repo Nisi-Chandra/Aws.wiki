@@ -193,13 +193,13 @@ We can view the Default IAM user details  under .aws/config and .aws/credentials
 
 Now  we can see how we can copy the contents from to /var/www/html/images/  to our S3 bucket "projectimages.nisichandra.in".
 
-## Command  :  aws s3 ls 
+Command  :  aws s3 ls 
 
 The aws s3 ls command displays all the Buckets available in the account.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a5d049d5-8d4e-45a4-ba8e-bb29cb93c879)
 
-## Command  : aws s3 ls s3://projectimages.nisichandra.in : Will list the files in s3://projectimages.nisichandra.in
+Command  : aws s3 ls s3://projectimages.nisichandra.in : Will list the files in s3://projectimages.nisichandra.in
 
 Presently there is no content in s3://projectimages.nisichandra.in bucket.
 
