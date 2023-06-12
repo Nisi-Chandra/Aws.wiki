@@ -32,11 +32,11 @@ We can see the detailed steps involved in it.
 
 * Step  1. Create two Instance in Ohio Region 
 * Step  2. Create two  Instance in North Virginia
-* Step  3. Create Target Group in Ohio Region 
-* Step  4. Create Target Group in North Virginia
-* Step  5. Create Application balancer in Ohio Region with ACM certificates
-* Step  6. Create Application balancer in North Virginia  with ACM certificates
-* Step  7. Apply weighted routing for "shopping.nisichandra.in" using Route 53.
+* Step  3. Create Target Group in US East(Ohio) Region 
+* Step  4. Create Target Group in US East N.Virginia Region 
+* Step  5. Create Application Load Balancer in US East (Ohio) Region with ACM certificates
+* Step  6. Create Application Load Balancer in US East N.Virginia  with ACM certificates
+* Step  7. Apply Weighted Routing for "shopping.nisichandra.in" using Route 53.
 
 # Step  1. Create two Instance in Ohio Region 
 
