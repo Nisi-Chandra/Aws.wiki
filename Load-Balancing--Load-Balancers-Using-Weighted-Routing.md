@@ -23,7 +23,7 @@ Then we will configure the load balancers "shopping.nisichandra.in"  with weight
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/36e13838-e412-4930-87b5-1cd8fbc74437)
 
-                  **Load balancing, multi region load balancers Using Amazon Route 53**
+                 ##  Load balancing, multi region load balancers Using Amazon Route 53
 
 
 We can see the detailed steps involved in it.
