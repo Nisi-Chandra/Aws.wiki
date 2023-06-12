@@ -20,8 +20,7 @@ First, we will create two application load balancers in US East(Ohio) and US Eas
 
 Then we will configure the load balancers "shopping.nisichandra.in"  with weighted routing.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c18b5802-4e04-46b6-86ae-e3c5f35be7a2)
-
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/68863eae-f31b-4b7b-acd3-fc43a14027c9)
 
 We can see the detailed steps involved in it.
 
