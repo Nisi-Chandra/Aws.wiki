@@ -2,44 +2,35 @@ In this article, we will see how to Load balance load balancers in different reg
 
 # Weighted routing :
 
-Weighted routing lets you associate multiple resources with a single domain name (example.com) or subdomain name (acme.example.com) and choose how much traffic is routed to each resource. This can be useful for a variety of purposes, including load balancing and testing new versions of software.
+Weighted routing helps to associate multiple resources with a single domain name (nisichandra.in or subdomain name (shopping.nisichandra.in) and choose how much traffic is routed to each resource. This can be useful for a variety of purposes, including load balancing and testing new versions of software.
 
-To configure weighted routing, you create records that have the same name and type for each of your resources. You assign each record a relative weight that corresponds with how much traffic you want to send to each resource. Amazon Route 53 sends traffic to a resource based on the weight that you assign to the record as a proportion of the total weight for all records in the group:
-
-		
-					Formula for how much traffic is routed to a given resource: 
-						weight for a specified record / sum of the weights for all records.
+To configure weighted routing, we have to create records that have the same name and type for each of your resources. You assign each record a relative weight that corresponds with how much traffic you want to send to each resource. Amazon Route 53 sends traffic to a resource based on the weight that you assign to the record as a proportion of the total weight for all records in the group:			 
 				
-For example, if you want to send a tiny portion of your traffic to one resource and the rest to another resource, you might specify weights of 1 and 255. The resource with a weight of 1 gets 1/256th of the traffic (1/(1+255)), and the other resource gets 255/256ths (255/(1+255)). You can gradually change the balance by changing the weights. If you want to stop sending traffic to a resource, you can change the weight for that record to 0.
-
-You can use weighted routing policy for records in a public or private hosted zone.
-
-For example, if you want to send a tiny portion of your traffic to one resource and the rest to another resource, you might specify weights of 1 and 255. The resource with a weight of 1 gets 1/256th of the traffic (1/(1+255)), and the other resource gets 255/256ths (255/(1+255)). You can gradually change the balance by changing the weights. If you want to stop sending traffic to a resource, you can change the weight for that record to 0.
-
+For example, if you want to send a tiny portion of your traffic to one resource and the rest to another resource, you might specify weights of 1 and 255. 
 You can use weighted routing policy for records in a public or private hosted zone.
 
 # Deployment Architecture : 
 
-We will see how we can achieve the same:
+We will see how we can load balance, multi region load balancers using weighted routing:
 
-First , we will create two application load balancers in Ohio  and North Virginia  different regions.
+First, we will create two application load balancers in US East(Ohio) and US East N.Virginia.
 
-1. Application load balancer in Ohio region : shopping.nisichandra.in
-2. Application Load balancer in North Virginia : shopping.load.nisichandra.in
+1. Application load balancer in US East(Ohio) region : shopping.nisichandra.in
+2. Application Load balancer in US East N.Virginia :   shopping.nisichandra.in
 
 Then we will configure the load balancers "shopping.nisichandra.in"  with weighted routing.
 
-Now We can see the detailed steps involved in it.
+We can see the detailed steps involved in it.
 
 # Steps : 
 
-# Step  1. Create two Instance in Ohio Region 
-# Step  2. Create two  Instance in North Virginia
-# Step  3. Create Target Group in Ohio Region 
-# Step  4. Create Target Group in North Virginia
-# Step  5. Create Application balancer in Ohio Region with ACM certificates
-# Step  6. Create Application balancer in North Virginia  with ACM certificates
-# Step  7. Apply weighted routing for "shopping.nisichandra.in" using Route 53.
+* Step  1. Create two Instance in Ohio Region 
+* Step  2. Create two  Instance in North Virginia
+* Step  3. Create Target Group in Ohio Region 
+* Step  4. Create Target Group in North Virginia
+* Step  5. Create Application balancer in Ohio Region with ACM certificates
+* Step  6. Create Application balancer in North Virginia  with ACM certificates
+* Step  7. Apply weighted routing for "shopping.nisichandra.in" using Route 53.
 
 # Step  1. Create two Instance in Ohio Region 
 
