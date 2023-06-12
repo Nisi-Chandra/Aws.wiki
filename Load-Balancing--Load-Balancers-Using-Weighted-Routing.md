@@ -34,11 +34,11 @@ We can see the detailed steps involved in it.
 
 # Step  1. Create two Instance in Ohio Region 
 
-Select the region as Ohio from AWS console and proceed with creating an Instance "Instance-ohio-1"  "ohio-instance-2".  
+Select the region as East(Ohio) from AWS console and proceed with creating an Instance "Instance-ohio-1" and "ohio-instance-2".  
 
 Step 1.a: In order to create instance, first of all make sure that you have created a key pair and security group.
 
-Step 1.b: Provide the Instance name and Select the Amazon Linux AMI :
+Step 1.b: Provide the Instance name and Select the AMI as Amazon Linux AMI :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/45d6285b-3bc7-4c93-bd4b-d8040febd3ee)
 
@@ -58,40 +58,62 @@ Step 1.f:Now click on Instance Launch. Now the Instance "ohio-instance-1" has be
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7a058751-c425-497f-9d21-cfb053448e71)
 
-Step 1.g :  Create an Instance "ohio-instance-2" in Availability Zone :us-east-2b with same user data.
+Step 1.g :  Create an Instance "ohio-instance-2" with AMI : Amazon LINUX AMI  : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/160689c9-63aa-4eb5-9909-a6bcfb61bc4c)
 
+Step 1.h: Select the Instance type :t2.micro, Key pair :Ohio key pair, Network settings Subnet Info Availability Zone :us-east-2b : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c6945c84-8971-476b-91a2-12969ddb3942)
+
+Load the Instance with below User Data : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a227efdd-5e4c-417a-b3b6-25687cb0a51d)
 
-Step 1.h:Now click on Instance Launch. Now the Instance "ohio-instance-2" has been created. 
+Step 1.h: Now click on Instance Launch. The Instance "ohio-instance-2" has been created. 
 
 # Step  2. Create two Instance in North Virginia Region 
 
-Step 2.1a :  From AWS console, move to North Virginia Region and proceed with creating an Instance "Instance-Virginia-1"  "Instance-Virginia-2".  in us-east-1a and us-east-1b Availability Zones. You need to create security Group and key pair for North Virginia Region to create the Instances.
+Step 2.1a :  From AWS console, move to Us East N Virginia Region and proceed with creating an Instance "Instance-Virginia-1"  and "Instance-Virginia-2".
+  in us-east-1a and us-east-1b Availability Zones. You need to create security Group and key pair for North Virginia Region to create the Instances.
 
 Instance 1 Creation : 
+
+Provide the Instance Name as  "Instance-Virginia-1" and AMI as Amazon Linux AMI ,Instance type :t2.micro : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/11d648de-1ed4-48c5-b99b-3ddc93457fc4)
+
+Provide the Key pair : ( You have created ) nisi-virginia, Network settings Subnet Info Availability Zone :us-east-1a ; Security Group : freedom : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6272dd61-f028-4153-823f-9775d45573b6)
+
+Load the Instance with below User Data : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/055f4eaa-3a7c-483b-ab1a-bc0c940d651a)
 
 Now the Instance "Instance-Virginia-1" has been created.
 
 Next we need to create the second instance Instance-Virginia-2 : 
 
+Provide the Instance Name as  "Instance-Virginia-2" and AMI as Amazon Linux AMI ,Instance type :t2.micro : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5cafacf6-4c4a-425a-93d4-a74fb802e8b8)
+
+Provide the Key pair : ( You have created ) nisi-virginia, Network settings Subnet Info Availability Zone :us-east-1b : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d1ce8db8-9212-491d-89d1-a2bef9cdabe9)
+
+Provide the Security Group : freedom and Load the Instance with below User Data : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fcebde93-ce35-4e75-bf33-ca4931424ebf)
 
 Now the Instance "Instance-Virginia-2" has been created.
 
-# Step 3: Create Target group in Ohio Region : 
+# Step 3: Create Target group in US East (Ohio) Region : 
 
 First we are going to create Target group in Ohio Region : 
 
-From AWS console ,Select Ohio Region and Click on target Group .  Provide a name for Target Group: "Ohio-tg".
+From AWS console ,Select Ohio Region and Click on target Group .Provide a name for Target Group: "Ohio-tg".
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f309c809-4057-437a-84a4-54550377c3e7)
 
@@ -133,7 +155,7 @@ Step 5.c : Provide the name of Application Load Balancer : "Ohio-load-balancer"
 
  ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c03ceaa5-8ceb-4718-a030-72b16ade7a59)
 
- Step 5.d : Under Network mapping : Select at least two Availability Zones and one subnet per zone. The load balancer routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not available for selection.
+ Step 5.d : Under Network mapping : Select the Availability Zones, we have used for Instance creation. The load balancer routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not available for selection.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0c11b889-8847-432d-ac68-19a9aca85855)
 
@@ -149,9 +171,15 @@ If a request comes with https protocol for  443 port , The default Action we sel
 
  ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/700b407d-e385-4583-bfa2-9b039b0b0354)
 
+Now under Secure listener settings in Load balancer, we need to configure Security Policy. Load balancer uses a Secure Socket Layer (SSL) negotiation configuration, known as a security policy, to negotiate SSL connections with clients.
+
+In order to have an SSL, you can purchase and issue certificate for your domain from AWS Certificate Manager (ACM).
+
+Use AWS Certificate Manager (ACM) to provision, manage, and deploy public and private SSL/TLS certificates for use with AWS services and your internal connected resources. ACM removes the time-consuming manual process of purchasing, uploading, and renewing SSL/TLS certificates.
+
 Step 5.h : # ACM : 
 
-With AWS Certificate Manager (ACM) you can provision and manage SSL/TLS certificates for your AWS based websites and applications. You use ACM to create or import and then manage a certificate. You must use other AWS services to deploy the certificate to your website or application.
+With AWS Certificate Manager (ACM) we can provision and manage SSL/TLS certificates for your AWS based websites and applications. We use ACM to create or import and then manage a certificate. You must use other AWS services to deploy the certificate to your website or application.
 
 Step 5.h.1 : 
 
@@ -171,11 +199,7 @@ We are providing DNS validation as default method of verification
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2ef66a15-1c93-4230-b264-fe58f92875a2)
 
-Now under Secure listener settings in Load balancer, we need to configure Security Policy. Load balancer uses a Secure Socket Layer (SSL) negotiation configuration, known as a security policy, to negotiate SSL connections with clients.
-
-In order to have an SSL, you  can purchase and issue certificate for your domain from AWS Certificate Manager (ACM).
-
-Use AWS Certificate Manager (ACM) to provision, manage, and deploy public and private SSL/TLS certificates for use with AWS services and your internal connected resources. ACM removes the time-consuming manual process of purchasing, uploading, and renewing SSL/TLS certificates.
+The Certificate will list with Pending validation Status. We need to Validate the request by clicking create records in Route53. Once the records are added to Route53, the Certificate request will be validated and  the status will changed to "Issued".
 
 Here, I am loading the certificate created for nisichandra.in domain from ACM. This certificate will automatically be added to the listener certificate list.
 
@@ -184,11 +208,10 @@ Here, I am loading the certificate created for nisichandra.in domain from ACM. T
 Step 5.i : Now Click on Create Load Balancer.
 
 Now the Load balancer has been created and It will be functional with in a minute.
-
  
 # Step 5.j : Adding Additional HTTP Port 80 Listener 
 
- Step 5.j.a : Now from Load balancers, Select the Load balancer we have created "Ohio-load-balancer". Under the Listeners Tab we can see the Load balancer port 443 rule. A listener checks for connection requests on its port and protocol. Traffic received by the listener is routed to target groups according to its rules. Here we are opening another Listner port 80 for Load balancer by clicking "Add Listner" option
+ Step 5.j.a : Now from Load balancers, Select the Load balancer we have created "Ohio-load-balancer". Under the Listeners Tab we can see the Load balancer port 443 rule. A listener checks for connection requests on its port and protocol. Traffic received by the listener is routed to target groups according to its rules. Here we are opening another Listener port 80 for Load balancer by clicking "Add Listener" option
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5d9f7853-da0b-44b2-82de-2fd63ec5edf0)
 
@@ -238,9 +261,7 @@ If a request comes with https protocol for 443 port , The default Action we sele
 
 Now under Secure listener settings in Load balancer, we need to configure Security Policy. Load balancer uses a Secure Socket Layer (SSL) negotiation configuration, known as a security policy, to negotiate SSL connections with clients.
 
-In order to have an SSL, you can purchase and issue certificate for your domain from AWS Certificate Manager (ACM).
-
-Use AWS Certificate Manager (ACM) to provision, manage, and deploy public and private SSL/TLS certificates for use with AWS services and your internal connected resources. ACM removes the time-consuming manual process of purchasing, uploading, and renewing SSL/TLS certificates.
+In order to have an SSL, you can purchase and issue certificate for your domain from AWS Certificate Manager (ACM) from US East N.Virginia Region,
 
 Here, I am loading the certificate created for nisichandra.in domain in Virginia region from ACM. This certificate will automatically be added to the listener certificate list.
 
@@ -264,7 +285,7 @@ Adding another Listener port 80 for Load balancer:
 
 Now we are editing Rules of Listener 443 . 
 
-Step 6.k.a : For that Select on Protocol: Port 443 and  Click on Actions >> Manage Rules :
+Step 6.k.a :  Select on "Protocol: Port 443" and  Click on Actions >> Manage Rules :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/99f5fbfa-b779-424c-a119-4ba6b0bf958f)
 
@@ -294,7 +315,7 @@ Add action >> Return Fixed Response >> Response code :503 ; Content-Type :text/ 
 
 # Step  7. Apply weighted routing for "shopping.nisichandra.in" using Route 53.
 
-Now we need to point the record shopping.nisichandra.in via Route53 Hosted Zone using alias-weighted routing.
+Now we need to point the record shopping.nisichandra.in via Route53 Hosted Zone "nisichandra.in" using alias and weighted routing method.
 
 Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. Hosted zone is a container for records, which include information about how you want to route traffic for a domain and all of its subdomains. A hosted zone has the same name as the corresponding domain. Regarding Route53 domain Registration, you may refer the [DOC](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registration.html).
 
@@ -302,7 +323,7 @@ https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registr
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9aa4a7e9-0425-43f1-bb9e-5568b1dc3e00)
 
-Step 8.a : IN Amazon EC2 console, you may find the Route 53 Service and under DNS management, you can find the hosted zone. Once you click on the Hosted zone, you can view the Hosted Zones and by click on the domain name, you will be able to add the desired records.
+Step 8.a : IN Amazon EC2 console, you may find the Route 53 Service and under DNS management, you can find the hosted zone. Once you click on the Hosted zone, you can view the Hosted Zones and by click on the domain name , you will be able to add the desired records.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b8e8a34e-349d-401c-bf2b-ad9ae3c1dedc)
 
@@ -321,15 +342,22 @@ Click on Create.
 
  ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0b77cb32-018e-40e5-a1d4-63ba1b5d1ddd)
 
-In weighted routing, we need to click on "Add nother record an d , set the next DNS record.
+In weighted routing, we need to click on "Add another record and , set the next DNS record.
 
- I am adding the record shopping.nisichandra.in aliasing to the load balancer in Virginia Region. The aliasing will helps to assign the IP address directly to the instance's public IP address without a CNAME setup and there by facilitates faster DNS resolution.
+I am adding the record shopping.nisichandra.in aliasing to the load balancer in Virginia Region. The aliasing will helps to assign the IP address directly to the instance's public IP address without a CNAME setup and there by facilitates faster DNS resolution.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c55e86f5-0e05-4f7c-869d-d7c02dcab11a)
 
-Step 8.d : Now we can test the Website by accessing **http://shopping.nisichandra.in** .   When the customers access shopping.nisichandra.in it will be redirected to https://shopping.nisichandra.in as per the Port 80 rule redirection option we have set and the traffic is routed to "blogapp-version1" target group instances. It will display " blogapp-version1 " content with https://shopping.nisichandra.in URL.
-Once you call http://shopping.nisichandra.in/,
+Step 8.d : Now we can test the Website by accessing **http://shopping.nisichandra.in** .When the customers access shopping.nisichandra.in it will be redirected to https://shopping.nisichandra.in as per the Port 80 rule redirection option we have set and load balancer Listener Settings in each Us East (Ohio) and US East Virginia Regions.
 
+The URL http://shopping.nisichandra.in/ will display the load balancer results from East (Ohio) and US East Virginia Regions simultaneously as we set equal Weight for the shopping.nisichandra.in Application Load Balancer Alias Weighted DNS Records.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e71f2e4d-3300-47a6-ba2d-af90d857cb75)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0e7029e5-aaef-444c-8a11-f3db2b216c77)
 
+The traffic will be routed to each load balancers created in Us East (Ohio) and US East Virginia Regions based on the Weight we have set in Ropute53. If we set 200 weight for US East Virginia Region Load balancer, the all the traffic will be routed to US East Virginia Region. We can ignore the traffic to Us East (Ohio) by settings its Weight value to zero.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c8cfd4a4-f099-41dd-bb4f-581d60ee706c)
+
+ 
+Thank you for reading..!
+Hope it helped you..!
