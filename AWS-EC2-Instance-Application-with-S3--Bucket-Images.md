@@ -10,75 +10,71 @@ Amazon Elastic Compute Cloud (Amazon EC2) provides scalable computing capacity i
 
 S3 stands for “Simple Storage Service.” As the name suggests, S3 is a service provided by AWS for simplified storage. S3 provides web interfaces to store files. Our data files (image files, video files, text files, etc.) are stored as objects within buckets. Buckets serve as containers for objects.
  
-Now In this article, we will see, how can we deploy a website files hosted on EC2 Instance and Images on S3 Bucket.
+Now In this article, we will see, how can we deploy a website files hosted on EC2 Instance uses Images stored in S3 Bucket.
 
 We will see the detailed steps here:
 
-# Website Hosting Using EC2
+# Step I : Hosting Website Using EC2
 
-# Instance Creation : 
+# Step 1 : Instance Creation : 
 
 First of all, we are going to create an EC2 Instance "webserver".
 
-1. Create an EC2 Instance
+Step 1. Create an EC2 Instance
 
-Step 1 : IN AWS console, Under Instances >> Create Instances:
+Step 1.a : IN AWS console, Under Instances >> Create Instances:
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8d56de8c-ce2d-4ea1-9f9f-217e32ab11ea)
 
-Step 2 : Creating the Instance named : Webserver 
+Step 1.b : Creating the Instance named : Webserver 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cdf35c87-a4bf-4f78-a33a-ba1648431e22)
 
-Step 3 : Application and OS image : Default Amazon Linux Image 
+Step 1.c : Application and OS image : Default Amazon Linux Image 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7e04ddac-130c-425b-969f-2ebc0e219c44)
 
-Step 4 : Instance type : t2.micro
+Step 1.d : Instance type : t2.micro
 
-Step 5 : Key Pair : We need to provide the key pair to Amazon EC2 when we create the instance, and then use that key pair to authenticate when you connect to the instance. Create a new key pair or use the existing key pair.
+Step 1.e : Key Pair : We need to provide the key pair to Amazon EC2 when we create the instance, and then use that key pair to authenticate when you connect to the instance. Create a new key pair or use the existing key pair.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e3c3bb82-44cc-4d34-8a8c-5658e2c8b94a)
 
-Step 6 : Storage : Default  8 Gb root volume
+Step 1.f : Storage : Default  8 Gb root volume
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b84b1403-5930-464c-a7e7-697cfe7b0531)
 
-Step 7 : Provide a user data script to install httpd service in the instance and enable the httpd service. Then click on Launch Instance.
+Step 1.g : Provide a user data script to install httpd service in the instance and enable the httpd service. Then click on Launch Instance.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1f44f6c9-cc8b-40bc-a2ee-0af9877e3a8c)
 
-Step 8 : Now the Instance has been launched. We can verify the instance Apache installation using public DNS name. We will get the Default page "It Works". We can also put a sample website contents in /var/www/html folder and access the public DNS name to display the website. 
+Step 1.h : Now the Instance has been launched. We can verify the instance Apache installation using public DNS name. We will get the Default page "It Works". We can also put a sample website contents in /var/www/html folder and access the public DNS name to display the website. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/774c6cf5-e19d-4169-99d0-478ca9828da8)
 
-Step 9 : Website files uploaded to /var/www/html folder : 
+Step 1.i : Website files uploaded to /var/www/html folder : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2a729e73-3e21-4107-af9b-b297a8420d0b)
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e474f05d-2e5b-4c2b-bcb8-4f86adc76707)
 
-## URL Examination
+# Step II : URL Examination
 
 Here we can examine the images in detail and understand the URL structure : 
 
 URL : http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/images/breakfast/brett-jordan-8xt8-HIFqc8-unsplash.jpg 
 
-Images are loading from /images/ folder.
-
-/images/breakfast/brett-jordan-8xt8-HIFqc8-unsplash.jpg 
+By verifying eh URLS, we can see that the Images are loading from /images/ folder :  /images/breakfast/brett-jordan-8xt8-HIFqc8-unsplash.jpg 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/573379ad-8f2b-4407-8238-578edc460657)
 
 Now we will create an S3 Bucket. 
 
-# S3 Bucket
+# Step III :  S3 Bucket creation
 
 A bucket is a container for objects stored in Amazon S3. You can store any number of objects in a bucket and can have up to 100 buckets in your account. 
 
-# S3 Bucket Creation
-
-Step 1: Creating a bucket through S3 console >> Create bucket
+Step 1.a : Creating a bucket through S3 console >> Create bucket
 
 Here we are creating a bucket named "my-project-bucket".
 
@@ -88,23 +84,23 @@ Object Ownership : Disabled
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0024295c-1883-4678-8072-d9bd871c7330)
 
-Step 2 : Block Public Access settings for this bucket : Disable
+Step 1.b : Block Public Access settings for this bucket : Disable
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f1e3b9c5-f2e9-4674-a161-706f4bdc6ce5)
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0ff41b6e-6835-4dcf-8e13-f0d51a4ab774)
 
-Step 3 : Provide the Tags:
+Step 1.c  : Provide the Tags:
 
 Name : my-project-bucket
 
-Click on "Create  Bucket"
+Step 1.d : Click on "Create  Bucket"
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/98de0b09-caf3-426b-be13-b6c080dbfb68)
  
-Now the bucket has been created.
+Now the bucket "my-project-bucket" has been created.
 
-# IAM User 
+# Step 1V : Create An IAM User 
 
 Now we need to create an [Identity and Access Management (IAM) IAM User to provide the access the S3 Bucket to access the images.
 
@@ -114,17 +110,17 @@ From EC2 console, we can create an IAM User .The IAM user represents the human u
 
 Step 1 : Click on Users to create the IAM user :
 
-Step 2 : Provide the IAM user name "awscli" and proceed to "Next": 
+Step 1.a : Provide the IAM user name "awscli" and proceed to "Next": 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/53067ec2-f337-482b-95b3-a1171511a15c)
 
-Step 3 : Select Attach policies directly: Attach a managed policy directly to a user. As a best practice, we recommend attaching policies to a group instead. Then, add the user to the appropriate group.
+Step 1.b : Select Attach policies directly: Attach a managed policy directly to a user. As a best practice, we recommend attaching policies to a group instead. Then, add the user to the appropriate group.
 
-Now select "AmazonS3FullAccess" permission tot he IAM User "awscli". Then Click on Next.
+Step 1.c : Now select "AmazonS3FullAccess" permission tot he IAM User "awscli". Then Click on Next.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9c41bdf8-7ea3-4051-8b43-a8e574c14d0c)
 
-Step 4 : Review and create the user.
+Step 1.d : Review and create the user.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/438074d6-9fbe-40db-8de7-39edeb21d506)
 
@@ -132,7 +128,7 @@ Now the IAM user has been created.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fcb1ca27-ebb0-4e35-babc-30070824e472)
 
-# Create Access key and Secret Key for the IAM user "awscli1"
+# Step V : Create An IAM User Create Access key and Secret Key for the IAM user "awscli1"
 
 In order to create the Access Key and Secret Key, click on the IAM user "awscli1" in the Users option.
 
@@ -169,13 +165,13 @@ Step 6 : Click on continue, if you have already saved the details.
 
 Now the Access key and Secret key has been generated and safely stored.
 
-Now we need to copy the images under /var/www/html/images/ folder to our S3 bucket "projectimages.nisichandra.in"
+# Step VI : Create An IAM User Next, we need to copy the images under /var/www/html/images/ folder to our S3 bucket "projectimages.nisichandra.in"
 
 (https://s3.console.aws.amazon.com/s3/buckets/projectimages.nisichandra.in?region=ap-south-1)n".
 
 For that we need to Access S3 Bucket through AWS Command Line Interface using the IAM User "Awscli1".
 
-# AWS Command Line Interface
+# AWS Command Line Interface (AWS CLI)
 
 The AWS Command Line Interface (AWS CLI) is a unified tool to manage your AWS services. With just one tool to download and configure, you can control multiple AWS services from the command line and automate them through scripts.
 
@@ -211,7 +207,7 @@ The files under /var/www/html/images are listed below :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/20cbe74d-d52e-46c9-93ea-065aeed1619f)
 
-Now we can sync the data from /var/www/html/images to s3://projectimages.nisichandra.in bucket
+# Step VII : Create An IAM User Now we can sync the data from /var/www/html/images to s3://projectimages.nisichandra.in bucket
 
 Command : aws s3 sync /var/www/html/images/  s3://projectimages.nisichandra.in
 
@@ -221,7 +217,7 @@ Now the images are synced to  s3://projectimages.nisichandra.in bucket
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0cbb543b-2e51-42d0-834d-65209f2a3f18)
 
-Now we have to set the redirection rule in Apache configuration file to redirect the request.
+# Step VIII : Create An IAM User Next, we have to set the redirection rule in Apache configuration file to redirect the request.
 
 Original Request URL : http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/images/breakfast/brett-jordan-8xt8-HIFqc8-unsplash.jpg
 
@@ -232,13 +228,13 @@ RewriteEngine On
 RewriteRule ^/images/(.*)$  https://s3.ap-south-1.amazonaws.com/projectimages.nisichandra.in/$1 [L]
 =====
 
-Now the URL http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/ will load, but the images are not displayed. Here the images are not displayed as the bucket is not publicly accessible.
+Now the URL http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/ will load, but the images are not displayed. Here the images are not displayed as the bucket is not set with publicly accessible policies.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/572eb9ea-fdba-4cbd-b77f-a4b8f210e671)
 
 In order to provide the public access to the Bucket, we need to assign Bucket Policy to the Bucket "projectimages.nisichandra.in"
 
-#  Bucket policy 
+# Step 1X: Assigning Bucket policy 
  
 Now we will see the Bucket policy for making "projectimages.nisichandra.in" publicly accessible.
 
