@@ -203,7 +203,7 @@ We need to provide the fully qualified domain name for the SSL purchase.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/38e1381a-2d30-4925-b2f6-e16df04d0627)
 
-We are providing DNS validation as default method of verification
+We are providing DNS validation as the method of validation
 
 The Certificate will list with Pending validation Status. We need to Validate the request by clicking create records in Route53. Once the records are added to Route53, the Certificate request will be validated and  the status will changed to "Issued".
 
@@ -358,7 +358,7 @@ Step 8.d : Now we can test the Website by accessing **http://shopping.nisichandr
 
 The URL http://shopping.nisichandra.in/ will display the load balancer results from East (Ohio) and US East Virginia Regions simultaneously as we set equal Weight for the shopping.nisichandra.in Application Load Balancer Alias Weighted DNS Records.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0e7029e5-aaef-444c-8a11-f3db2b216c77)
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/51089652-20db-4f80-ae7e-a23ca5eb3753)
 
 The traffic will be routed to each load balancers created in Us East (Ohio) and US East Virginia Regions based on the Weight we have set in Ropute53. If we set 200 weight for US East Virginia Region Load balancer, the all the traffic will be routed to US East Virginia Region. We can ignore the traffic to Us East (Ohio) by settings its Weight value to zero.
 
