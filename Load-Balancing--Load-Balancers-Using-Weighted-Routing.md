@@ -6,10 +6,14 @@ Weighted routing lets you associate multiple resources with a single domain name
 
 To configure weighted routing, you create records that have the same name and type for each of your resources. You assign each record a relative weight that corresponds with how much traffic you want to send to each resource. Amazon Route 53 sends traffic to a resource based on the weight that you assign to the record as a proportion of the total weight for all records in the group:
 
-
+		
 					Formula for how much traffic is routed to a given resource: 
 						weight for a specified record / sum of the weights for all records.
 				
+For example, if you want to send a tiny portion of your traffic to one resource and the rest to another resource, you might specify weights of 1 and 255. The resource with a weight of 1 gets 1/256th of the traffic (1/(1+255)), and the other resource gets 255/256ths (255/(1+255)). You can gradually change the balance by changing the weights. If you want to stop sending traffic to a resource, you can change the weight for that record to 0.
+
+You can use weighted routing policy for records in a public or private hosted zone.
+
 For example, if you want to send a tiny portion of your traffic to one resource and the rest to another resource, you might specify weights of 1 and 255. The resource with a weight of 1 gets 1/256th of the traffic (1/(1+255)), and the other resource gets 255/256ths (255/(1+255)). You can gradually change the balance by changing the weights. If you want to stop sending traffic to a resource, you can change the weight for that record to 0.
 
 You can use weighted routing policy for records in a public or private hosted zone.
@@ -29,13 +33,13 @@ Now We can see the detailed steps involved in it.
 
 # Steps : 
 
-Step  1. Create two Instance in Ohio Region 
-Step  2. Create two  Instance in North Virginia
-Step  3. Create Target Group in Ohio Region 
-Step  4. Create Target Group in North Virginia
-Step  5. Create Application balancer in Ohio Region with ACM certificates
-Step  6. Create Application balancer in North Virginia  with ACM certificates
-Step  7. Apply weighted routing for "shopping.nisichandra.in" using Route 53.
+# Step  1. Create two Instance in Ohio Region 
+# Step  2. Create two  Instance in North Virginia
+# Step  3. Create Target Group in Ohio Region 
+# Step  4. Create Target Group in North Virginia
+# Step  5. Create Application balancer in Ohio Region with ACM certificates
+# Step  6. Create Application balancer in North Virginia  with ACM certificates
+# Step  7. Apply weighted routing for "shopping.nisichandra.in" using Route 53.
 
 # Step  1. Create two Instance in Ohio Region 
 
@@ -191,68 +195,117 @@ Step 5.i : Now Click on Create Load Balancer.
 Now the Load balancer has been created and It will be functional with in a minute.
 
  
-# Step 6 : Adding Additional HTTP Port 80 Listener 
+# Step 5.j : Adding Additional HTTP Port 80 Listener 
 
- Step 6.a : Now from Load balancers, Select the Load balancer we have created "Ohio-load-balancer". Under the Listeners Tab we can see the Load balancer port 443 rule. A listener checks for connection requests on its port and protocol. Traffic received by the listener is routed to target groups according to its rules. Here we are opening another Listner port 80 for Load balancer by clicking "Add Listner" option
+ Step 5.j.a : Now from Load balancers, Select the Load balancer we have created "Ohio-load-balancer". Under the Listeners Tab we can see the Load balancer port 443 rule. A listener checks for connection requests on its port and protocol. Traffic received by the listener is routed to target groups according to its rules. Here we are opening another Listner port 80 for Load balancer by clicking "Add Listner" option
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5d9f7853-da0b-44b2-82de-2fd63ec5edf0)
 
- Step 6.b : Listener details: HTTP:80 
- Step 6.c : Protocol :HTTP
- Step 6.d : Port : 80 
- Step 6.e : Default Action : Specify the default actions for traffic on this listener : **Redirect**
- Step 6.f : Protocol :HTTPS
- Step 6.g : Port : 443 
- Step 6.h : Status code :301 Permanently Moved
- Step 6.i : Click on Add.
+ Step 5.j.b : Listener details: HTTP:80 
+ Step 5.j.c : Protocol :HTTP
+ Step 5.j.d : Port : 80 
+ Step 5.j.e : Default Action : Specify the default actions for traffic on this listener : **Redirect**
+ Step 5.j.f : Protocol :HTTPS
+ Step 5.j.g : Port : 443 
+ Step 5.j.h : Status code :301 Permanently Moved
+ Step 5.j.i : Click on Add.
 Now the new Port 80 listener is opened.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/55f3752c-35f2-4da1-b12b-86107d4d6db4)
 
+# Step  6. Create Application balancer in North Virginia  with ACM certificates
 
-# Step 7 : Managing 443 Rules
+Step 6.a : In the EC2 management console move to Virginia Region , Click on Load Balancer >> Load Balancer >>
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c775ff19-7e18-4cd2-af5b-2799499f4311)
+
+Step 6.b : Application Load Balancer >> Create
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c3b56dbf-87ca-4f3c-abc4-c2a15ea0a9fa)
+
+Under Basic configuration :
+
+Step 6.c : Provide the name of Application Load Balancer : "Virginia-load-balancer"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/791fe31a-c01f-4c1b-a742-cdbb5b7fda65)
+
+Step 6.d : Under Network mapping : Select at least two Availability Zones and one subnet per zone. The load balancer routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not available for selection.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8667f38a-a4d5-49ea-a3af-426b1ab9d8c4)
+
+Step 6.e: Select The Security Group : A security group is a set of firewall rules that control the traffic to your load balancer.
+
+Step 6.f : Select an existing security group : nisi-freedom
+
+Step 6.g : Listeners and routing :
+
+A listener is a process that checks for connection requests using the port and protocol you configure. The rules that you define for a listener determine how the load balancer routes requests to its registered targets.: Here we are defining the rules for 443 port number.
+
+If a request comes with https protocol for 443 port , The default Action we select as Forward to the Target Group we created "virginia-tg". Please note that the Default action is a forward action that you define for the default rule. This means that if the conditions for none of the listener's rules are met, then the action for the default rule is performed.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cb7698f5-b522-44f1-8b7f-12367f2bc849)
+
+Now under Secure listener settings in Load balancer, we need to configure Security Policy. Load balancer uses a Secure Socket Layer (SSL) negotiation configuration, known as a security policy, to negotiate SSL connections with clients.
+
+In order to have an SSL, you can purchase and issue certificate for your domain from AWS Certificate Manager (ACM).
+
+Use AWS Certificate Manager (ACM) to provision, manage, and deploy public and private SSL/TLS certificates for use with AWS services and your internal connected resources. ACM removes the time-consuming manual process of purchasing, uploading, and renewing SSL/TLS certificates.
+
+Here, I am loading the certificate created for nisichandra.in domain in Virginia region from ACM. This certificate will automatically be added to the listener certificate list.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4c85df0b-2086-4a71-a72a-e4910643ea20)
+
+Step 6.i : Now Click on Create Load Balancer.
+
+Now the Load balancer has been created and It will be functional with in a minute.
+
+Step 6.j : Adding Additional HTTP Port 80 Listener
+
+Now from Load balancers list, Select the Load balancer we have created "Virginia-load-balancer". Under the Listeners Tab we can see the Load balancer port 443 rule. A listener checks for connection requests on its port and protocol. Traffic received by the listener is routed to target groups according to its rules. Here we are opening another Listener port 80 for Load balancer by clicking "Add Listener" option.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6c261962-eb38-4caa-a1f5-e8694444f48f)
+
+Adding another Listener port 80 for Load balancer:
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/428f302d-3919-490a-bdb3-89b575c3da20)
+
+# Step 6.k : Managing 443 Rules
 
 Now we are editing Rules of Listener 443 . 
 
-Step 7.a : For that Select on Protocol: Port 443 and  Click on Actions >> Manage Rules :
+Step 6.k.a : For that Select on Protocol: Port 443 and  Click on Actions >> Manage Rules :
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/33b9faed-b649-4b92-9dd8-ab8789e84bac)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/99f5fbfa-b779-424c-a119-4ba6b0bf958f)
 
-Step 7.b : You may see the HTTPS 443: default action rule over there. 
+ Step 6.k.b : You may see the HTTPS 443: default action rule over there. 
 
-Step 7.c : Now we can add new rule By clicking on the + symbol available on the top menu. Then click on insert rule.
+Step 6.k.c : Now we can add new rule By clicking on the + symbol available on the top menu. Then click on insert rule.
 
- Step 7.d : We can Insert Rule by clicking on Add condition option and Select host header to set rules based on host header value in the HTTPS requests.
+ Step 6.k.d : We can Insert Rule by clicking on Add condition option and Select host header to set rules based on host header value in the HTTPS requests.
 
-Step 7.e : We can set the IF host header value as shopping.nisichandra.in. and the THEN add action filed value "Forward to" Select the Target Group, where the request has to be routed.
+Step 6.k.e : We can set the IF host header value as shopping.nisichandra.in. and the THEN add action filed value "Forward to" Select the Target Group, where the request has to be routed.
 
-Step 7.f : Then click on the tick mark and Save the rule.
+Step 6.k.f : Then click on the tick mark and Save the rule.
  
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/02540c39-865c-4195-832e-b0cdb3516846)
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a48fd96a-b3b1-42f2-954d-b2308af859d2)
 
-
-Step 7.g : Now, we need to edit  HTTPS 443: default action rule. You may click on the pencil icon on top and near to the default rule to edit it.
+Step 6.k.g : Now, we need to edit  HTTPS 443: default action rule. You may click on the pencil icon on top and near to the default rule to edit it.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b4301251-16a1-43c8-9f82-988eea4d47c3)
 
-Step 7.h : We can mention the rule as below : 
+Step 6.k.h : We can mention the rule as below : 
 
 IF(all match) : Requests otherwise not routed
 Delete the present default rule and set as below : 
 Add action >> Return Fixed Response >> Response code :503 ; Content-Type :text/ html ;Response body : <p> Site Not Found </p>; click on the tick mark and Update.
 
- ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2ab74986-b85b-4ce9-92e6-55b42bba1ee6)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e253d708-f6ae-4e1f-8de5-5e09fe169c12)
 
+# Step  7. Apply weighted routing for "shopping.nisichandra.in" using Route 53.
 
+Now we need to point the record shopping.nisichandra.in via Route53 Hosted Zone using alias-weighted routing.
 
-
-
-# Step 9: Route53 Alias Setup
-
-Now we need to point the record shopping.nisichandra.in via Route53 Hosted Zone.
-
-Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. Hosted zone is a
- container for records, which include information about how you want to route traffic for a domain and all of its subdomains. A hosted zone has the same name as the corresponding domain. Regarding Route53 domain Registration, you may refer the [DOC](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registration.html).
+Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. Hosted zone is a container for records, which include information about how you want to route traffic for a domain and all of its subdomains. A hosted zone has the same name as the corresponding domain. Regarding Route53 domain Registration, you may refer the [DOC](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registration.html).
 
 https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registration.html for more details
 
@@ -271,11 +324,21 @@ Step 8.c : Here, I am adding the record shopping.nisichandra.in aliasing to the 
 Record name: Shopping
 Alias: Enable by drag and Select
 Route traffic to : Alias to Application and Classic Load Balancer
-Choose Region : Asia Pacific Mumbai [ap-south-1a]
+Choose Region : US-East(Ohio)[Us-East-Ohio]
 Choose Load Balancer : dualstack.Shopping-app-732104280.ap-south-1.elb.amazonaws.com
 Click on Create.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/68b5cac9-f626-4aba-9624-cd814c4197bc)
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0b77cb32-018e-40e5-a1d4-63ba1b5d1ddd)
+
+In weighted routing, we need to click on "Add nother record an d , set the next DNS record.
+
+ I am adding the record shopping.nisichandra.in aliasing to the load balancer in Virginia Region. The aliasing will helps to assign the IP address directly to the instance's public IP address without a CNAME setup and there by facilitates faster DNS resolution.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c55e86f5-0e05-4f7c-869d-d7c02dcab11a)
 
 Step 8.d : Now we can test the Website by accessing **http://shopping.nisichandra.in** .   When the customers access shopping.nisichandra.in it will be redirected to https://shopping.nisichandra.in as per the Port 80 rule redirection option we have set and the traffic is routed to "blogapp-version1" target group instances. It will display " blogapp-version1 " content with https://shopping.nisichandra.in URL.
 Once you call http://shopping.nisichandra.in/,
+
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e71f2e4d-3300-47a6-ba2d-af90d857cb75)
+
