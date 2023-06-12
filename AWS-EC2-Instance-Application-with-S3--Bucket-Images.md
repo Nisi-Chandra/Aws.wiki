@@ -24,6 +24,9 @@ Steps:
 * Step VIII : Setting UP Redirection rule in Apache configuration file to redirect the Image request.
 * Step 1X: Assigning Bucket policy for public visibility of bucket.
 
+
+## AWS EC2 Instance Application accessing S3 Bucket Images:
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f57f44fd-9bbc-4dd7-85f8-54a5b32f510b)
 
 We will see the detailed steps here:
