@@ -227,10 +227,11 @@ Original Request URL : http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com
 
 By analyzing the original URL, we can write a rewrite rule to rewrite the URL requests for images example : http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/images/breakfast/brett-jordan-8xt8-HIFqc8-unsplash.jpg to S3 bucket URL : 
 
-=====
+Rewrite rule :
+
 RewriteEngine On
 RewriteRule ^/images/(.*)$  https://s3.ap-south-1.amazonaws.com/projectimages.nisichandra.in/$1 [L]
-=====
+ 
 
 Now the URL http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/ will load, but the images are not displayed. Here the images are not displayed as the bucket is not set with publicly accessible policies.
 
