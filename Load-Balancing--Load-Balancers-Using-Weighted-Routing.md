@@ -133,9 +133,17 @@ Now the target group has been created :
 
 From AWS console,  Click on target Group . Provide a name for Target Group : "virgina-tg".
  
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/939b8f03-e2a8-4984-b79a-3f71e69a55a4)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b5f66d48-9018-4566-9e4a-a0f251ff77f2)
 
- Add the instances to Target Group and Create target Group : 
+Protocol : HTTP : Port : 80 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c7e8fc78-d5b7-4ad0-86cf-d1a6c8fa067f)
+
+Provide the health check details :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/33a6bb9f-5257-4836-bdbd-30752d14a9b8)
+
+Add the instances to Target Group and Create target Group : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a00d28f3-f505-498b-9c67-d0e887cd2e7b)
 
@@ -155,7 +163,7 @@ Step 5.c : Provide the name of Application Load Balancer : "Ohio-load-balancer"
 
  ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c03ceaa5-8ceb-4718-a030-72b16ade7a59)
 
- Step 5.d : Under Network mapping : Select the Availability Zones, we have used for Instance creation. The load balancer routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not available for selection.
+Step 5.d : Under Network mapping : Select the Availability Zones, we have used for Instance creation. The load balancer routes traffic to targets in these Availability Zones only. Availability Zones that are not supported by the load balancer or the VPC are not available for selection.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0c11b889-8847-432d-ac68-19a9aca85855)
 
