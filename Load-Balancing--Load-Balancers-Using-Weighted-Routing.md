@@ -150,19 +150,31 @@ Step 5.g : Listeners and routing :
 
 A listener is a process that checks for connection requests using the port and protocol you configure. The rules that you define for a listener determine how the load balancer routes requests to its registered targets.: Here we are defining the rules for 443 port number. 
 
-If a request comes with https protocol for  443 port , The default Action we select as Forward to the Target Group we created Shopping-app-version-1 Please note that the Default action is a forward action that you define for the default rule. This means that if the conditions for none of the listener's rules are met, then the action for the default rule is performed.
+If a request comes with https protocol for  443 port , The default Action we select as Forward to the Target Group we created  "Ohio-tg" . Please note that the Default action is a forward action that you define for the default rule. This means that if the conditions for none of the listener's rules are met, then the action for the default rule is performed.
 
  ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/700b407d-e385-4583-bfa2-9b039b0b0354)
 
 Step 5.h : # ACM : 
 
 With AWS Certificate Manager (ACM) you can provision and manage SSL/TLS certificates for your AWS based websites and applications. You use ACM to create or import and then manage a certificate. You must use other AWS services to deploy the certificate to your website or application.
+
+Step 5.h.1 : 
+
+AMC Certificate Request Demo : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8ac8e185-7bc6-4195-a1fc-026396017a61)
+
+Requesting for a public Certificate : 
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ed57d567-5fbb-446d-a21b-9404d99ae549)
+
+We need to provide the fully qualified domain name for the SSL purchase.
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/38e1381a-2d30-4925-b2f6-e16df04d0627)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2ef66a15-1c93-4230-b264-fe58f92875a2)
+We are providing DNS validation as default method of verification
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2ef66a15-1c93-4230-b264-fe58f92875a2)
 
 Now under Secure listener settings in Load balancer, we need to configure Security Policy. Load balancer uses a Secure Socket Layer (SSL) negotiation configuration, known as a security policy, to negotiate SSL connections with clients.
 
@@ -181,9 +193,9 @@ Now the Load balancer has been created and It will be functional with in a minut
  
 # Step 6 : Adding Additional HTTP Port 80 Listener 
 
- Step 6.a : Now from Load balancers, Select the Load balancer we have created "Shopping-app". Under the Listeners Tab we can see the Load balancer port 443 rule. A listener checks for connection requests on its port and protocol. Traffic received by the listener is routed to target groups according to its rules. Here we are opening another Listner port 80 for Load balancer by clicking "Add Listner" option
+ Step 6.a : Now from Load balancers, Select the Load balancer we have created "Ohio-load-balancer". Under the Listeners Tab we can see the Load balancer port 443 rule. A listener checks for connection requests on its port and protocol. Traffic received by the listener is routed to target groups according to its rules. Here we are opening another Listner port 80 for Load balancer by clicking "Add Listner" option
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b6b4b8aa-ba69-4c23-a7ed-439b62036d51)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5d9f7853-da0b-44b2-82de-2fd63ec5edf0)
 
  Step 6.b : Listener details: HTTP:80 
  Step 6.c : Protocol :HTTP
