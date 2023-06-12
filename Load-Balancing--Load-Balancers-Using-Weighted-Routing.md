@@ -21,7 +21,7 @@ First, we will create two application load balancers in US East(Ohio) and US Eas
 Then we will configure the load balancers "shopping.nisichandra.in"  with weighted routing.
 
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/68863eae-f31b-4b7b-acd3-fc43a14027c9)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/36e13838-e412-4930-87b5-1cd8fbc74437)
 
                   **Load balancing, multi region load balancers Using Amazon Route 53**
 
