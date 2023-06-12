@@ -128,7 +128,7 @@ Now the IAM user has been created.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fcb1ca27-ebb0-4e35-babc-30070824e472)
 
-# Step V : Create An IAM User Create Access key and Secret Key for the IAM user "awscli1"
+# Step V : Create Access key and Secret Key for the IAM user "awscli1"
 
 In order to create the Access Key and Secret Key, click on the IAM user "awscli1" in the Users option.
 
@@ -165,13 +165,15 @@ Step 6 : Click on continue, if you have already saved the details.
 
 Now the Access key and Secret key has been generated and safely stored.
 
-# Step VI : Create An IAM User Next, we need to copy the images under /var/www/html/images/ folder to our S3 bucket "projectimages.nisichandra.in"
+# Step VI :  AWS Command Line Interface (AWS CLI)  Access 
+
+Next, we need to copy the images under /var/www/html/images/ folder to our S3 bucket "projectimages.nisichandra.in"
 
 (https://s3.console.aws.amazon.com/s3/buckets/projectimages.nisichandra.in?region=ap-south-1)n".
 
 For that we need to Access S3 Bucket through AWS Command Line Interface using the IAM User "Awscli1".
-
-# AWS Command Line Interface (AWS CLI)
+ 
+## AWS Command Line Interface (AWS CLI)
 
 The AWS Command Line Interface (AWS CLI) is a unified tool to manage your AWS services. With just one tool to download and configure, you can control multiple AWS services from the command line and automate them through scripts.
 
@@ -191,13 +193,13 @@ We can view the Default IAM user details  under .aws/config and .aws/credentials
 
 Now  we can see how we can copy the contents from to /var/www/html/images/  to our S3 bucket "projectimages.nisichandra.in".
 
-# Command  :  aws s3 ls 
+## Command  :  aws s3 ls 
 
 The aws s3 ls command displays all the Buckets available in the account.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a5d049d5-8d4e-45a4-ba8e-bb29cb93c879)
 
-# Command  : aws s3 ls s3://projectimages.nisichandra.in : Will list the files in s3://projectimages.nisichandra.in
+## Command  : aws s3 ls s3://projectimages.nisichandra.in : Will list the files in s3://projectimages.nisichandra.in
 
 Presently there is no content in s3://projectimages.nisichandra.in bucket.
 
@@ -207,7 +209,9 @@ The files under /var/www/html/images are listed below :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/20cbe74d-d52e-46c9-93ea-065aeed1619f)
 
-# Step VII : Create An IAM User Now we can sync the data from /var/www/html/images to s3://projectimages.nisichandra.in bucket
+# Step VII :  Sync Data to S3 Bucket.
+
+Now we can sync the data from /var/www/html/images to s3://projectimages.nisichandra.in bucket
 
 Command : aws s3 sync /var/www/html/images/  s3://projectimages.nisichandra.in
 
