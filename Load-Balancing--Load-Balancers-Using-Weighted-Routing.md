@@ -207,9 +207,8 @@ Now the Load balancer has been created and It will be functional with in a minut
  Step 6.i : Click on Add.
 Now the new Port 80 listener is opened.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/19799195-5d9b-4da6-b895-58a789ff5966)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/55f3752c-35f2-4da1-b12b-86107d4d6db4)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d089f643-2333-4033-b2ea-317780366c1f)
 
 # Step 7 : Managing 443 Rules
 
@@ -217,25 +216,20 @@ Now we are editing Rules of Listener 443 .
 
 Step 7.a : For that Select on Protocol: Port 443 and  Click on Actions >> Manage Rules :
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7f189e0a-5138-4cd7-8928-ca15287cb43d)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/33b9faed-b649-4b92-9dd8-ab8789e84bac)
 
 Step 7.b : You may see the HTTPS 443: default action rule over there. 
 
 Step 7.c : Now we can add new rule By clicking on the + symbol available on the top menu. Then click on insert rule.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/652121a2-eb65-4c75-b1f9-91a2b6b989b7)
-
-Step 7.d : We can Insert Rule by clicking on Add condition option and Select host header to set rules based on host header value in the HTTPS requests.
-
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/61583639-aaa2-492a-99eb-1fd73aa41175)
+ Step 7.d : We can Insert Rule by clicking on Add condition option and Select host header to set rules based on host header value in the HTTPS requests.
 
 Step 7.e : We can set the IF host header value as shopping.nisichandra.in. and the THEN add action filed value "Forward to" Select the Target Group, where the request has to be routed.
 
 Step 7.f : Then click on the tick mark and Save the rule.
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/02540c39-865c-4195-832e-b0cdb3516846)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4be8112b-f217-4a8b-9255-f6c799bbeb0e)
-
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/14036a22-a10d-4a7e-8e17-2ea1febf6210)
 
 Step 7.g : Now, we need to edit  HTTPS 443: default action rule. You may click on the pencil icon on top and near to the default rule to edit it.
 
@@ -247,9 +241,13 @@ IF(all match) : Requests otherwise not routed
 Delete the present default rule and set as below : 
 Add action >> Return Fixed Response >> Response code :503 ; Content-Type :text/ html ;Response body : <p> Site Not Found </p>; click on the tick mark and Update.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1802d8b0-5fc7-4f4b-9a32-39426456923e)
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2ab74986-b85b-4ce9-92e6-55b42bba1ee6)
 
-# Step 8 : Route53 Alias Setup
+
+
+
+
+# Step 9: Route53 Alias Setup
 
 Now we need to point the record shopping.nisichandra.in via Route53 Hosted Zone.
 
