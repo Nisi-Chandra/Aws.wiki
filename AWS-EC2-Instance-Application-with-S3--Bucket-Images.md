@@ -12,6 +12,20 @@ S3 stands for “Simple Storage Service.” As the name suggests, S3 is a servic
  
 Now In this article, we will see, how can we deploy a website files hosted on EC2 Instance uses Images stored in S3 Bucket.
 
+Steps: 
+
+* Step I : Hosting Website Using EC2
+* Step II : URL Examination
+* Step III : S3 Bucket creation
+* Step 1V : Create An IAM User to access the S3 Bucket
+* Step V : Create Access key and Secret Key for the IAM user "awscli1"
+* Step VI : AWS Command Line Interface (AWS CLI) Access
+* Step VII : Sync Data to S3 Bucket
+* Step VIII : Setting UP Redirection rule in Apache configuration file to redirect the Image request.
+* Step 1X: Assigning Bucket policy for public visibility of bucket.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f57f44fd-9bbc-4dd7-85f8-54a5b32f510b)
+
 We will see the detailed steps here:
 
 # Step I : Hosting Website Using EC2
@@ -219,7 +233,9 @@ Now the images are synced to  s3://projectimages.nisichandra.in bucket
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0cbb543b-2e51-42d0-834d-65209f2a3f18)
 
-# Step VIII : Create An IAM User Next, we have to set the redirection rule in Apache configuration file to redirect the request.
+# Step VIII : Setting UP Redirection rule in Apache configuration file to redirect the Image request.
+
+Next, we have to set the redirection rule in Apache configuration file to redirect the request.
 
 Original Request URL : http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/images/breakfast/brett-jordan-8xt8-HIFqc8-unsplash.jpg
 
@@ -237,8 +253,8 @@ Now the URL http://ec2-13-127-68-229.ap-south-1.compute.amazonaws.com/ will load
 
 In order to provide the public access to the Bucket, we need to assign Bucket Policy to the Bucket "projectimages.nisichandra.in"
 
-# Step 1X: Assigning Bucket policy 
- 
+# Step 1X: Assigning Bucket policy for public visibility of bucket.
+
 Now we will see the Bucket policy for making "projectimages.nisichandra.in" publicly accessible.
 
 Step 1 : In order to assign Bucket policy, Click on the Bucket name "projectimages.nisichandra.in" 
