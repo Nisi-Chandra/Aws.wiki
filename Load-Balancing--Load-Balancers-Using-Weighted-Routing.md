@@ -115,8 +115,8 @@ Now the target group has been created :
 # Step 4: Create Target group in North Virginia : 
 
 From AWS console,  Click on target Group . Provide a name for Target Group : "virgina-tg".
-
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9dcea754-fc9f-42c0-9b2b-92774bab2e80)
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/939b8f03-e2a8-4984-b79a-3f71e69a55a4)
 
  Add the instances to Target Group and Create target Group : 
 
