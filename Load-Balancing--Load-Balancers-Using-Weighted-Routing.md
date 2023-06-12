@@ -161,6 +161,7 @@ With AWS Certificate Manager (ACM) you can provision and manage SSL/TLS certific
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ed57d567-5fbb-446d-a21b-9404d99ae549)
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/38e1381a-2d30-4925-b2f6-e16df04d0627)
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2ef66a15-1c93-4230-b264-fe58f92875a2)
 
 
 Now under Secure listener settings in Load balancer, we need to configure Security Policy. Load balancer uses a Secure Socket Layer (SSL) negotiation configuration, known as a security policy, to negotiate SSL connections with clients.
