@@ -34,8 +34,6 @@ Step 1 : Create a S3 bucket website hosting :
 
 Creating a bucket through S3 console >> Create bucket
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e42026fa-fc7d-4b89-bb79-2192ea2cfb14)
-
 Bucket name : static.nisichandra.in
 
 ## Note : Here the bucket name should be same as the website name.
@@ -44,11 +42,9 @@ AWS Region : ap-south-1
 
 Set ACL : disabled
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/80416588-dcfd-474c-a8f4-0380f61a15a9)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e42026fa-fc7d-4b89-bb79-2192ea2cfb14)
 
-Disable Block all public access :
-
-Enable I acknowledge that the current settings might result in this bucket and the objects within becoming public:
+Disable :  Block all public access and provide confirmation :  I acknowledge that the current settings might result in this bucket and the objects within becoming public:
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0048f401-8435-4244-adaa-470ee07e3ca9)
 
