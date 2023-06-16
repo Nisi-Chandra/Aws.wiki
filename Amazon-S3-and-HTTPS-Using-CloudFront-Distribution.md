@@ -48,7 +48,17 @@ Disable :  Block all public access and provide confirmation :  I acknowledge tha
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0048f401-8435-4244-adaa-470ee07e3ca9)
 
+Bucket version - Disable
+
+Tags - Key : Name, Value : static.nisichandra.in
+
+Encryption key type - default (Amazon S3 managed keys)
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8ff350a3-016d-4c13-a43b-983b22b12dbf)
+
+Click on "Create bucket" :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7f1cf0c3-7cb3-4dfd-8730-b818db4e3a09)
 
 Step 2 : Making the website public
 Step 4 : Enabling website hosting on the bucket
