@@ -209,4 +209,39 @@ Select the View protocol policy as Redirect HTTP to HTTPS.
 
 Leave the rest default
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6e4e657b-a766-4f41-8a06-1ae45fc7e875)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/32fc7fc9-2fa7-4693-9c37-90403dac0b22)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b2236246-98cd-4a1f-be9e-3777c69aec81)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e1d1c56c-62ed-4dc3-9d5e-87d34a3e9dc1)
+
+Alternate domain name : static.nisichandra.in
+Custom SSL certificate : Import the certificate that we issued using AWS ACM
+
+Choose ACM certificates >>  static.nisichandra.in and then Click on "Create distribution"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4c1bff9d-adc1-4135-8dfd-0e0529e0f764)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cac0fbdf-daab-46cb-90b8-7e694ffe4a1b)
+
+The deployment of the CloudFront distribution would take few minutes of time.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/161e54a8-30d2-4bb3-b474-344571e3f6dc)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/28fbf645-63fe-47ed-bfe4-11cfcb853fb3)
+
 Step 7 : Route53 pointing to CloudFront distribution
+
+We already created an alias setup to point to the S3 bucket website endpoint. We will remove that record and point the domain to cloudfront distribution.
+
+Navigate to the Route 53 console in AWS
+
+Click on Hosted zone "nisichandra.in"
+
+Delete the existing A record which pointed to S3 bucket endpoint
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a025cde7-7c4b-4de3-b974-3399512aa526)
+
+Click on Create Record option in "nisichandra.in" zone to point to CloudFront distribution via alias setup.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b65a1a10-fd48-4ddd-813d-55a18870e4cb)
