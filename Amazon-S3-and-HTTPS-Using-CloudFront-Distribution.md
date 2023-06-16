@@ -252,8 +252,15 @@ Route traffic to : Alias to CloudFront distribution
 
 Choose distribution : static.nisichandra.in
 
-Click create records
+Click create records :
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b87190d9-dace-41ba-987e-01c59982d6ae)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4bcf0bba-a901-4ffb-9240-7bf4c3c98d91)
+
+You can see that the website with https://static.nisichandra.in/ is now loading with https
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b65a1a10-fd48-4ddd-813d-55a18870e4cb)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/483c40be-f2be-4d3b-861a-b61a1c2f22b6)
+
+Thank you..!
+Hope this article helped you..!
