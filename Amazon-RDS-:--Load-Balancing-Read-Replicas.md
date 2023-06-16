@@ -105,19 +105,19 @@ Enterprise applications
 Online games
 Various versions of Amazon RDS and Amazon Aurora are used by start-ups for powerful and scalable applications on AWS.
 
-Read replicas
+## Read replicas
 
 Read replicas, as the name suggests, help scale reads. We can create up to 5 read replicas within the same AZ, across AZs, or across regions.
 Amazon RDS uses the asynchronous replication method for the DB engine to update the read replica whenever there is a change to the primary DB instance.
 Read replicas are used for only reads (SELECT) Not INSERT, UPDATE, DELETE.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2560f42b-23bb-477b-908a-6a53dcc158bb)
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3058f709-5d3d-4359-8862-90e0568b6e28)
 
 Network Cost
 
 In AWS there is a network cost when data goes from one AZ to another For RDS read replicas with the same region, you don’t pay that fee
 
-Amazon RDS Multi-AZ
+## Amazon RDS Multi-AZ
 
 Amazon RDS automatically creates a primary database (DB) instance
 Replicate every single change in Master DB, whenever an application write anything in master DB that change also needs to also be in standby DB
@@ -213,7 +213,6 @@ Public access : RDS assigns a public IP address to the database.  Amazon EC2 ins
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/58e11013-5854-4b79-a9d4-daefc125e42b)
 
 Next, we need to choose or create a security group. Here I’m selecting the existing security group ""Freedome".
-
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/92d257ad-1d69-4e01-aaa1-b707b8a78c52)
 
@@ -313,9 +312,8 @@ Through the same method, we are going to create the second read replica "zomato-
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/581f9fd3-c07e-4793-983e-65c368731620)
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5b95a24-07c8-4b20-975b-276354e6ca8c)
  
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9dab6f20-9a85-4525-a60a-dceae5969296)
-
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2712f513-2f74-46df-96a8-c809fe99e4f4)
 
 Same as by default :
