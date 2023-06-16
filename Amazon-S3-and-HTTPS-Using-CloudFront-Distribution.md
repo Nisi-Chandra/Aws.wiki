@@ -244,4 +244,16 @@ Delete the existing A record which pointed to S3 bucket endpoint
 
 Click on Create Record option in "nisichandra.in" zone to point to CloudFront distribution via alias setup.
 
+Record name : static
+
+Enable Alias
+
+Route traffic to : Alias to CloudFront distribution
+
+Choose distribution : static.nisichandra.in
+
+Click create records
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b87190d9-dace-41ba-987e-01c59982d6ae)
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b65a1a10-fd48-4ddd-813d-55a18870e4cb)
