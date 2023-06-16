@@ -1,18 +1,20 @@
+# Amazon RDS 
+
 RDS stands for Relational Database Service. It’s managed Database service, that uses SQL query language. It allows the creation of a database in the cloud that is managed by AWS.Amazon Relational Database Service (Amazon RDS) is a collection of managed services that makes it simple to set up, operate, and scale databases in the cloud. It supports six different databases including a commercial option such as SQL Server and Oracle, with RDS your database operations are managed by AWS, leaving your team free to focus on innovation. Amazon RDS handles instance failover, data backups, and software updates
 
 This article provides a basic overview of RDS and step-by-step guidance for creating an RDS database and replicas.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1dae06ff-9f5e-4b9d-b136-87b3f3e2798c)
 
-RDS Components
+## RDS Components
 
-1. DB Instances
+## 1. DB Instances
 
 A DB instance is an isolated database environment in the Amazon Web Services Cloud. The basic building block of Amazon RDS is the DB instance.
 
 DB instances can contain one or more user-created databases. You can have up to 40 Amazon RDS DB instances
 
-DB Instance Classes
+## DB Instance Classes
 
 Amazon RDS supports three types of instance classes
 
@@ -22,7 +24,7 @@ B. Memory optimized classes (includes r and x classes)
 
 C. Burstable classes (includes t classes)
 
-2. DB engines
+## 2. DB engines
 
 A DB engine is the specific relational database software that runs on your DB instance. Amazon RDS currently supports the following engines:
 
@@ -38,7 +40,7 @@ A DB engine is the specific relational database software that runs on your DB in
 
 Each DB engine has its own supported features, and each version of a DB engine can include specific features.
 
-3. Amazon RDS storage
+## 3. Amazon RDS storage
 
 Amazon RDS uses Elastic Block Storage (EBS) volume for DB and logs storage
 
@@ -46,7 +48,7 @@ There are three types of storage in Amazon RDS
 
 General Purpose SSD (also known as gp2 and gp3)
 
-General Purpose SSD storage offers cost-effective storage that is acceptable for most database workloads that aren’t latency sensitive.
+1. General Purpose SSD storage offers cost-effective storage that is acceptable for most database workloads that aren’t latency sensitive.
 
 2. Provisioned IOPS SSD (also known as io1)
 
@@ -56,7 +58,7 @@ Provisioned IOPS storage is a storage type that delivers predictable performance
 
 Amazon RDS also supports magnetic storage for backward compatibility.
 
-4. AWS RDS Security
+## 4. AWS RDS Security
 
 At -rest Encryption( for data stored in the databases and is not moving through networks)
 
@@ -76,7 +78,7 @@ IAM roles to connect to your DB
 Security Groups
 Control Network Access to your RDS DB
 
-5. RDS Storage Auto Scaling
+## 5. RDS Storage Auto Scaling
 
 Helps you to Increase storage on your RDS DB instance dynamically.
 
@@ -105,7 +107,7 @@ Various versions of Amazon RDS and Amazon Aurora are used by start-ups for power
 
 Read replicas
 
-Read replicas, as the name suggests, help scale reads. Can create up to 5 read replicas within the same AZ, across AZs, or across regions.
+Read replicas, as the name suggests, help scale reads. We can create up to 5 read replicas within the same AZ, across AZs, or across regions.
 Amazon RDS uses the asynchronous replication method for the DB engine to update the read replica whenever there is a change to the primary DB instance.
 Read replicas are used for only reads (SELECT) Not INSERT, UPDATE, DELETE.
 
@@ -113,8 +115,8 @@ Read replicas are used for only reads (SELECT) Not INSERT, UPDATE, DELETE.
 
 Network Cost
 
-In AWS there is a network cost when data goes from one AZ to another
-For RDS read replicas with the same region, you don’t pay that fee
+In AWS there is a network cost when data goes from one AZ to another For RDS read replicas with the same region, you don’t pay that fee
+
 Amazon RDS Multi-AZ
 
 Amazon RDS automatically creates a primary database (DB) instance
@@ -122,6 +124,8 @@ Replicate every single change in Master DB, whenever an application write anythi
 We get only DNS name in case there is any issue in the master there will be automatically fail-over to standby DB.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fe49ea95-e26d-4338-b775-a79c550f22f4)
+
+# creating AWS RDS Instance
 
 Follow the below step for creating your own AWS RDS Instance
 
@@ -156,8 +160,6 @@ Here, we’ll modify every option, Hence I’m going to use  "free tier" as a te
 In the Settings section, give your database a name, and set the master user name and password. Make sure to write it down because you need them to connect to your database.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9a9cb781-8f59-4f25-93f2-687f561387c2)
-
-
 
 Next, choose the database instance size.
 
@@ -255,6 +257,8 @@ The database "wordpress" is created during the launch itself.
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/da2d3cf2-5904-4db2-a27a-00c5a5ef4431)
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/21a242b1-673e-472e-a1d6-3e3d6136b59c)
+
+# Creating  Read replicas :
 
  Now we are going to create the read replicas : 
 
@@ -355,6 +359,8 @@ If we try to insert the data to replica databases, it will show error as the dat
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/016ec56e-021c-4e9b-913c-666a090b7e63)
 
+# Load Balancing Read Replicas
+
 Now we can load balance the read replica databases using route 53 weighted routing.
 
 As there is no option to attach read replica Databases directly to a load balancer, We can only load balance read replica Databases using weighted routing. 
@@ -388,7 +394,7 @@ and click on "Create records"
 
 Now the records has been added :
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ff327707-41c2-42c0-a5e9-0af9872ccea2)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f4d82d7b-278a-46a4-b783-4bee7dbab8e9)
 
 We can connect to database using the subdomain name we have created "db.nisichandra.in"
 
