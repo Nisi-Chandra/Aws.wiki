@@ -16,13 +16,15 @@ DB instances can contain one or more user-created databases. You can have up to 
 
 ## DB Instance Classes
 
-Amazon RDS supports three types of instance classes
+Amazon RDS supports three types of instance classes Reference : https://aws.amazon.com/ec2/instance-types/
 
 A. Standard classes (includes m classes)
 
 B. Memory optimized classes (includes r and x classes)
 
 C. Burstable classes (includes t classes)
+
+Reference : https://aws.amazon.com/ec2/instance-types/
 
 ## 2. DB engines
 
@@ -46,9 +48,9 @@ Amazon RDS uses Elastic Block Storage (EBS) volume for DB and logs storage
 
 There are three types of storage in Amazon RDS
 
-General Purpose SSD (also known as gp2 and gp3)
+1. General Purpose SSD (also known as gp2 and gp3)
 
-1. General Purpose SSD storage offers cost-effective storage that is acceptable for most database workloads that aren’t latency sensitive.
+ General Purpose SSD storage offers cost-effective storage that is acceptable for most database workloads that aren’t latency sensitive.
 
 2. Provisioned IOPS SSD (also known as io1)
 
@@ -60,45 +62,27 @@ Amazon RDS also supports magnetic storage for backward compatibility.
 
 ## 4. AWS RDS Security
 
-At -rest Encryption( for data stored in the databases and is not moving through networks)
+Database master & replicas encryption using AWS KMS must be defined at launch time.
 
-1. Database master & replicas encryption using AWS KMS must be defined at launch time.
-
-2. If the master is not encrypted, the read replicas cannot be encrypted
+If the master is not encrypted, the read replicas cannot be encrypted
 
 To encrypt an UN-encrypted DB, go through a DB snapshot & restore it as encrypted.
 
-In flight Encryption (For data that moves over a network.)
+IAM Authentication :  IAM roles to connect to your DB
 
-TLS-ready by default, use the AWS TLS root certificate client side
-
-IAM Authentication
-IAM roles to connect to your DB
-
-Security Groups
-Control Network Access to your RDS DB
+Security Groups : Control Network Access to your RDS DB
 
 ## 5. RDS Storage Auto Scaling
 
 Helps you to Increase storage on your RDS DB instance dynamically.
 
-When RDS detects you are running out of free database storage, it scales automatically.
+When RDS detects the Database Instance is running out of free database storage, it scales automatically. We need to set maximum storage threshold(maximum limit for DB storage)
 
-Need to set maximum storage threshold(maximum limit for DB storage)
+Automatically modify storage if eg : Free storage is less than 10% of allocated storage
 
-Automatically modify storage if:
+We cannot SSH into your DB instance. Because it is a manages service, we do not have access to underlying ec2 instance
 
-1. Free storage is less than 10% of allocated storage
-
-2. low storage lasts at least 5 minutes
-
-3. 6 hours have passed since last modifications
-
-You cannot SSH into your instance.
-
-Because its manages service, we do not have access to underlying ec2 instance
-
-Use cases Of RDS : 
+## Use cases Of RDS : 
 
 Web and mobile applications
 Enterprise applications
@@ -111,23 +95,17 @@ Read replicas, as the name suggests, help scale reads. We can create up to 5 rea
 Amazon RDS uses the asynchronous replication method for the DB engine to update the read replica whenever there is a change to the primary DB instance.
 Read replicas are used for only reads (SELECT) Not INSERT, UPDATE, DELETE.
 
- ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3058f709-5d3d-4359-8862-90e0568b6e28)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3058f709-5d3d-4359-8862-90e0568b6e28)
 
-Network Cost
+ ## Amazon RDS Multi-AZ
 
-In AWS there is a network cost when data goes from one AZ to another For RDS read replicas with the same region, you don’t pay that fee
-
-## Amazon RDS Multi-AZ
-
-Amazon RDS automatically creates a primary database (DB) instance
-Replicate every single change in Master DB, whenever an application write anything in master DB that change also needs to also be in standby DB
-We get only DNS name in case there is any issue in the master there will be automatically fail-over to standby DB.
+Amazon RDS automatically creates a primary database (DB) instance. Replicate every single change in Master DB, whenever an application write anything in master DB that change also needs to be in standby DB. We get only DNS name in case there is any issue in the master there will be automatically fail-over to standby DB.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fe49ea95-e26d-4338-b775-a79c550f22f4)
 
 # creating AWS RDS Instance
 
-Follow the below step for creating your own AWS RDS Instance
+Follow the below step for creating AWS RDS Instance
 
 To get started, navigate to the Amazon RDS Console. On the main page, Select the region in which you want to create a DB ap-south-1. 
 
@@ -135,7 +113,7 @@ Amazon RDS Console >> Click on Create :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/85ddff1b-1004-46aa-92cb-7ca81177e771)
 
-Click on the Create database to create a new database. This initiates the database creation wizard. The database creation wizard includes templates to make it easier to configure the settings for your Amazon RDS database.
+Click on the Create database to create a new database. This initiates the database creation wizard. The database creation wizard includes templates to make it easier to configure the settings for Amazon RDS database.
 
 Choose a database creation method : Standard create : This will set all of the configuration options, including ones for availability, security, backups, and maintenance. 
 
