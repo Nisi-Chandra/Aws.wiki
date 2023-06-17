@@ -82,12 +82,9 @@ Automatically modify storage if eg : Free storage is less than 10% of allocated 
 
 We cannot SSH into your DB instance. Because it is a manages service, we do not have access to underlying ec2 instance
 
-## Use cases Of RDS : 
+## 6. Use cases Of RDS : 
 
-Web and mobile applications
-Enterprise applications
-Online games
-Various versions of Amazon RDS and Amazon Aurora are used by start-ups for powerful and scalable applications on AWS.
+Web and mobile applications , Enterprise applications , Online games , Various versions of Amazon RDS and Amazon Aurora are used by start-ups for powerful and scalable applications on AWS.
 
 ## Read replicas
 
