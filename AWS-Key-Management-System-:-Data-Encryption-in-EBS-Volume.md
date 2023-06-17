@@ -1,9 +1,13 @@
-# AWS Key Management System : 
+In this article, we will see some use cases of AWS Key Management System. We will discussing on below topics in a brief manner. 
 
-1. What is AWS KMS
-2. How to Create  KMS Key
+1. AWS Key Management System [KMS]
+2. Creating KMS Key
 3. How to enable encryption on a EBS volume using the CMK 
-2. Encrypting an additional EBS volume at the time of volume creation
+4. Encrypting an additional EBS volume at the time of volume creation
+5. Changing Paid Customer Managed KMS KEY to AWS FREE KMS keys.
+6. Managing Encrypted volume to An Unencrypted volume.
+
+# 1. AWS Key Management System : 
 
 KMS is a key management service of AWS using to store Symmetric data encryption keys. We can use KMS encryption keys for encrypting the data present in the storage services provided by AWS like EBS, EFS, S3, RDS databases etc.
 
@@ -19,14 +23,14 @@ AWS KMS keys (KMS keys) are the primary resource in AWS KMS. You can use a KMS k
 
 * AWS Managed Keys - Free : AWS managed keys are KMS keys in your account that are created, managed, and used on your behalf by an AWS service integrated with AWS KMS.
 
-To encrypt and decrypt the data in the EBS volume, the KMS will verify below criterias : 
+To encrypt and decrypt the data in the EBS volume, the KMS will verify below criteria's : 
 
 1. CMK must be active (enabled)
 2. IAM user must have the user privilege's
  
 Now we will see how to generate KMS : 
 
-1 : How to create KMS customer managed keys(CMK) ?
+# 2.  Creating KMS Key
 
 Navigate the KMS console in AWS console >> Click on Customer managed keys >> Create key
 
@@ -79,19 +83,20 @@ The newly created key "Shopping-production" has been created.
 
 ### * NOTE : We can not encrypt the data directly using CMK or AWS Key.
 
-# Enabling  encryption on a EBS volume using the CMK
+# 3. Enabling encryption on a EBS volume using the CMK 
 
 Now we will see, how we can enable encryption on a EBS volume using the CMK .
 
-Enable encryption for a root volume :
+## Enable encryption for a root volume :
 
 ### The Encryption can be enabled only at the time of volume creation and EC2 instance creation.
 
-Step 1  : Create an Instance : 
+Root volume can be encrypted during the Instance creation : 
  
 Navigate to the EC2 console >> Instances >> Launch instances
 
 Instance name : webserver
+
 AMI : Amazon Linux
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3e2d5324-c9c3-41ea-8d96-2db79d1ccb8d)
@@ -145,7 +150,7 @@ STEP 4 : EBS volume is labeled with a Metadata [ Encrypted version of DATA KEY]
 
 ## Case  1 : Instance is stopped and started : 
 
- When the Instance is stopped, it will get deleted from the node and the DATA KEY will also get deleted from the node hypervisor. When the Instance is started, a new Virtual machine is created [may be in some other node] and the DATA need to load, for that the same DATA KEY is required. As the key is also deleted, it can not load data directly. Now the hypervisor will contact KMS with the encrypted metadata [placed over the EBS volume] for DATA KEY. The KMS will check 2 criteria here. 
+When the Instance is stopped, it will get deleted from the node and the DATA KEY will also get deleted from the node hypervisor. When the Instance is started, a new Virtual machine is created [may be in some other node] and the DATA need to load, for that the same DATA KEY is required. As the key is also deleted, it can not load data directly. Now the hypervisor will contact KMS with the encrypted metadata [placed over the EBS volume] for DATA KEY. The KMS will check 2 criteria here. 
 
 1. Whether the User is having privilege to access the requested Master Key. 
 2. Whether the Key is active at present in KMS.
@@ -158,7 +163,7 @@ If the IAM user is not having privilege to USE the specified MASTER Key, then th
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/72faf7cb-954d-4f75-aae1-1371da4014bc)
 
-2. Encrypting an additional EBS volume at the time of volume creation
+# 4. Encrypting an additional EBS volume at the time of volume creation
 
 Now we will see how to enable encryption for an additional EBS volume.
 
@@ -180,7 +185,7 @@ Attach the volume to the Instance "Webserver"
 
 Now the volume is created with an Encryption Key [a new DATA KEY; The root volume is encrypted with a different DATA KEY, However the master key of both  the volumes are same.]. We can apply the encryption on an EBS volume during the volume creation time only.
 
-Case 3 : Changing Paid Customer Managed KMS KEY to FREE KMS keys.
+# 5 : Changing Paid Customer Managed KMS KEY to AWS FREE KMS keys.
 
 If we want to change the Paid Customer Managed KMS KEY to FREE KMS keys, we can follow below steps to achieve the same : 
 
@@ -188,7 +193,7 @@ Here we the additional volume [Encrypted -  /dev/sdf - vol-06876cd7f161d6cb9- ] 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1da48bb7-8b66-4f7e-90d5-12df8ce63fe8)
 
-1. Create snapshot of the encrypted volume :
+Create snapshot of the encrypted volume :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5479a01-aa5c-4ce3-9dfa-fad40316b216)
 
@@ -202,18 +207,129 @@ Now we are creating a Volume from Snapshot. During this time we can change the E
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d5835e45-5493-4a92-868e-1a0418161110)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c752297a-963a-4b9e-8d26-469f0e13cdaf)
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0fae64a1-f991-4305-aa1a-781a41340ae7)
+Select the Disk Type , Size, and the Availability zone, where the Instance is created : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/10019ed9-94f4-4d17-ad38-d1091e9a1d49)
+
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0fae64a1-f991-4305-aa1a-781a41340ae7)
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/033af2fb-e6c4-40e8-8498-b40f1c6e811d)
 
-4. Managing Encrypted volume to Unencrypted volume
+Now the new volume with Master Encryption Key as AWSKEY has been created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/62aceaa4-b415-4b45-b1e9-0267cd359870)
+
+Now we can attach the volume to the Instance. As the new volume is created from the snapshot, the newly attached volume has the same partitions, file system and data of the original volume. We can detach and delete the Paid encryption volume once the new one is mounted.
+
+Attaching the "Free-Aws-key-volume" disk to webserver instance.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1c011e9d-3663-4764-a488-136d23a7aad1)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/37290eed-9914-40bd-8466-394060d15f91)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a18fd80a-553d-46c0-bef8-2364db32ece5)
+
+Now we can Mount the new volume /dev/xvdg [AWS KEY Encrypted] in place of PAID Encrypted volume /dev/xvdf [/var/www/html/].
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7df37c13-75ff-4d5a-b4d9-5f418bced19d)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f646ddec-ba3f-4c37-83d0-524eff76edeb)
+ 
+Next, we can detach and Delete the old paid encrypted volume.
+
+Detaching the volume : Detach and confirm Detach.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a467c2d5-847c-4cf2-8e7a-a9cf64369ce0)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c967aab8-7ee0-41a9-a262-1f2cc6dc964d)
+
+Deleting he volume : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f879a36f-802f-403b-b1c3-e09a3ac77917)
+ 
+4. Managing Encrypted volume to An Unencrypted volume :
 
 1. We can apply the encryption on an EBS volume during the volume creation time only; it is not possible to disable/remove the encryption further.
 2. Once the encryption is enabled, we can not change the Master key.
 3. On an Unencrypted volume, we can not apply encryption further.
 
-during the creation of the EBS volume, . Every resource that is created from the encrypted volume like snapshot, volume from the snapshot etc., would be an encrypted one.
+In order to Unencrypt [without applying any encryption] an encrypted volume, we need to attach a fresh volume to the instance [without applying any encryption] and copy the data from the old drive to new drive the detach and delete the encrypted drive.
 
-For eg, we created docroot-1g EBS volume with encryption. If we create a snapshot of docroot-1g, the snapshot also would be an encrypted one and any volume that is created from the snapshot is an encrypted volume. Encrypted data cannot be decrypted without the encryption keys.
+From AWS console Select Volumes >> Create Volume >>
 
-But, it is possible to copy the plain text data from the encrypted volume to unencrypted volume by creating and attaching an unencrypted volume to the instance . Lets how to do this.
+Select the Disk type and size required.
+Availability Zone : Select the Availability Zone same as the Instance is created.
+Snapshot ID  : Don't Create Volume from Snapshot.
+Disable checkbox : Encrypt this volume
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2cf66fe3-5f84-441a-b228-6896f864347e)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/419693d5-aa77-412b-b0fd-acbad7fbeaf8)
+
+Now Attach the volume to the Instance :
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b20f196e-1f5b-4172-be31-a69ff9be026c)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7e93ed15-6ae1-4a01-a128-9871154a33dc)
+
+The new Volume is attached : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7bb5f401-0c5a-497b-ba77-d56a6120cbaa)
+
+Partitioning the disk :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/575c4af3-9a3f-439d-86df-1c5f38c5498d)
+
+Checking the filesystem and formatting the drive : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5580abe2-28c5-448e-b4f3-421c2719e9e8)
+
+Now mount the file system to the temporary mount point /mnt. So that we can copy the data from the encrypted volume to the unencrypted volume.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ad969cef-1c43-4779-b38c-a21be11e4c34)
+
+ Copying data from encrypted volume to unencrypted volume and stopping httpd service:
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9190c08a-03a4-411d-a5e9-616fd1b94495)
+
+Unmount/mnt and /vaw/www/html - the encrypted volume : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3436bf98-3d90-47ab-adf6-bf973762f590)
+
+Present /etc/fstab details - encrypted volume : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1266bd1f-7166-442e-bfa2-abf9b13f17b2)
+
+/etc/fstab details edited with new Unencrypted volume : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/893f4b57-9c45-4535-a202-4109b8c16df7)
+
+Mounting the new unencrypted drive : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/af7ccfb6-ff96-47ed-8d33-5e0aff7fed77)
+
+Now Detach and delete the encrypted volume : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c44ec3ec-983b-4f95-a712-6f0bb092c23e)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ba182fd0-0eba-4b12-b70d-b992367c1aba)
+
+Confirm Detach  encrypted volume : 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f0108aaf-36ee-4c07-97d7-af431c8d84db)
+
+Delete Encrypted volume :
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fbe46aec-7d8b-4cbb-8f64-e04bf5c8648a)
+
+Confirm Delete :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/95c0dde9-1940-4098-988f-6948db415994)
+
+Now the volume /var/www/html has been pointed to an unencrypted volume : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4bb71d6b-37bb-4ecd-a9ec-014a9dad7520)
+
+These are the few use cases of KMS Management.
+
+Thank you for reading..!
+
+Hope this post helped you..!
+
+
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c06c3a2f-bba8-41ff-bf40-7f431cd3060f)
+
