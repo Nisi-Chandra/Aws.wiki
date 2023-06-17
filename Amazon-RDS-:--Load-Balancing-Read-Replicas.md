@@ -126,7 +126,7 @@ Templates : Choose a sample template to meet your use case.
 
 3. If you had a dev-test environment, then it would pre-select the option for dev-test.
 
-Here, we’ll modify every option, Hence I’m going to use  "free tier" as a template
+Here, I’m going to use "free tier" as a template.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d39d4c52-b1ad-472f-a3e0-610da6ef4a01)
 
