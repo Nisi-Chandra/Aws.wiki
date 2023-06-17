@@ -322,6 +322,7 @@ Confirm Delete :
 Now the volume /var/www/html has been pointed to an unencrypted volume : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4bb71d6b-37bb-4ecd-a9ec-014a9dad7520)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c06c3a2f-bba8-41ff-bf40-7f431cd3060f)
 
 These are the few use cases of KMS Management.
 
@@ -331,5 +332,4 @@ Hope this post helped you..!
 
 
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c06c3a2f-bba8-41ff-bf40-7f431cd3060f)
 
