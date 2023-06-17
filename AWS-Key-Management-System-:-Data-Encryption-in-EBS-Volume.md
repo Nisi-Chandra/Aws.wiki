@@ -198,7 +198,13 @@ The "webserver-additional-root-volume-snapshot" has been created .
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/809058e3-2fee-41ee-9edc-d723ec25555f)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b39dc2f9-9a9f-4438-980c-7c77926dee11)
+Now we are creating a Volume from Snapshot. During this time we can change the Encryption key from Paid to Free AWS KEY.
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d5835e45-5493-4a92-868e-1a0418161110)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c752297a-963a-4b9e-8d26-469f0e13cdaf)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0fae64a1-f991-4305-aa1a-781a41340ae7)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/033af2fb-e6c4-40e8-8498-b40f1c6e811d)
 
 4. Managing Encrypted volume to Unencrypted volume
 
