@@ -243,15 +243,21 @@ Choose ACM certificates >>  static.nisichandra.in and then Click on "Create dist
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cac0fbdf-daab-46cb-90b8-7e694ffe4a1b)
 
-The deployment of the CloudFront distribution would take few minutes of time.
+The deployment of the CloudFront distribution would take few minutes.
+
+The "last modified filed" will be in "deploying" Status Initially : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/161e54a8-30d2-4bb3-b474-344571e3f6dc)
+
+Now the "last modified filed" started showing the data properly : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/28fbf645-63fe-47ed-bfe4-11cfcb853fb3)
 
 Step 7 : Route53 pointing to CloudFront distribution
 
-We already created an alias setup to point to the S3 bucket website endpoint. We will remove that record and point the domain to cloudfront distribution.
+Now we are pointing the website to CloudFront distribution via Route53.
+
+We have created an alias setup to point to the S3 bucket website endpoint before. Now wWe will remove that record and point the domain to CloudFront distribution.
 
 Navigate to the Route 53 console in AWS
 
