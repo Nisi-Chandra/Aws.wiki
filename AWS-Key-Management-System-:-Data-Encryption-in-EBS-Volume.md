@@ -123,6 +123,21 @@ Now click on "Launch instance" and the Instance "webserver" will be created.
 
 ## Encryption Operations :
 
-Here we can see the underline operations of Encrypted root volume instance launch with the provided Encryption key: 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7d3998a5-be3f-49ed-ac19-1e9e0760bfcc)
 
-1. When the encryption is enabled, the data inside EBS volume is encrypted. 
+Here we can see the underline operations of root volume encryption :  
+
+When the encryption is enabled, the data inside EBS volume is encrypted. 
+
+STEP 1 : The Node Hypervisor contacts KMS and request for a DATA KEY based on Master key shopping-production .
+
+Data key is a symmetric key used to encrypt the data. Data key is generated based on the Master Key. We can not encrypt the data directly by the keys in KMS.
+
+STEP 2 : KMS generates a DATA KEY based on Master key shopping-production
+STEP 2.a : DATA KEY is again encrypted using Master key shopping-production [Encrypted version of DATA KEY] by KMS
+
+STEP 3 : Hypervisor gets  DATA KEY and Encrypted version of DATA KEY
+
+STEP 5 : Data is encrypted using DATA KEY and write into the EBS volume.[root volume encryption]
+
+STEP 4 : EBS volume is labeled with a Metadata [ Encrypted version of DATA KEY]
