@@ -3,21 +3,31 @@ In this tutorial I’ll show you how to host a static website with HTTPS on AWS 
 We’ll be using a combination of the following AWS services:
 
 * S3
-* Certificate manager
+* ACM : Amazon Certificate manager 
 * CloudFront
 * Route53
 
 Let’s get into it!
 
-## CloudFront :
-
-CloudFront is a Content Delivery Network service of AWS. It retrieves data from Amazon S3 bucket and distributes it to multiple datacenter locations. It delivers the data through a network of data centers called edge locations. The nearest edge location is routed when the user requests for data, resulting in lowest latency, low network traffic, fast access to data, etc
-
 ## S3
 
 S3 (Simple storage service) is an Object storage service of AWS in which files of any type like video, image, audio, pdfs, docs can be stored but those files cannot edited or modified. Using S3 bucket website hosting feature, we can make a website live by uploading static assets(html, css, js files) of a website to a S3 bucket. However, S3 does not support SSL installation or importing of existing SSL via ACM (AWS Certificate Manager).
 
+## ACM : Amazon Certificate manager 
+
+AWS Certificate Manager (ACM) is a service that lets you easily provision, manage, and deploy public and private Secure Sockets Layer/Transport Layer Security (SSL/TLS) certificates for use with AWS services and your internal connected resources. ACM removes the time-consuming manual process of purchasing, uploading, and renewing SSL/TLS certificates. With AWS Certificate Manager, you can quickly request a certificate, deploy it on AWS resources such as Elastic Load Balancers, Amazon CloudFront distributions, and APIs on API Gateway, and let ACM handle certificate renewals. It also enables you to create private certificates for your internal resources and manage the certificate lifecycle centrally. Public and private SSL/TLS certificates provisioned through ACM and used exclusively with ACM-integrated services, such as Elastic Load Balancing, Amazon CloudFront, and Amazon API Gateway, are free.   
+
+## CloudFront :
+
+CloudFront is a Content Delivery Network service of AWS. It retrieves data from Amazon S3 bucket and distributes it to multiple datacenter locations. It delivers the data through a network of data centers called edge locations. The nearest edge location is routed when the user requests for data, resulting in lowest latency, low network traffic, fast access to data, etc
+
+## Route53
+
+Amazon Route 53 is a highly available and scalable [Domain Name System (DNS) web service. Route 53 connects user requests to internet applications running on AWS or on-premises and performs global server load balancing by routing each request to the AWS region closest to the requester's location.
+
 Let's see how we can implement and achieve HTTPS Static website Hosting here with a sample domain of "static.nisichandra.in"
+
+Steps :
 
 Step 1 : Create a S3 bucket website hosting
 Step 2 : Making the website public
@@ -27,8 +37,7 @@ Step 5 : Requesting certificate via ACM
 Step 6 : Load the SSL certificate on to the website using CloudFront distribution
 Step 7 : Route53 pointing to CloudFront distribution
 
-
-We will look into this in detail : 
+We will look into the steps in detail : 
 
 # Step 1 : Create a S3 bucket website hosting :
 
