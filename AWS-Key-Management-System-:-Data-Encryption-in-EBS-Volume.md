@@ -15,9 +15,7 @@ KMS is a key management service of AWS using to store Symmetric data encryption 
 
 AWS KMS keys (KMS keys) are the primary resource in AWS KMS. You can use a KMS key to encrypt, decrypt, and re-encrypt data. It can also generate data keys that you can use outside of AWS KMS. Typically, you'll use symmetric encryption KMS keys - [ Symmetric encryption keys are used in symmetric encryption, where the same key is used for encryption and decryption, but you can also create and use asymmetric KMS keys for encryption.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ff0a44fc-40cc-452f-8a25-c0ebeaf0bb48)
-
-## Two types of KMS Keys : 
+ ## Two types of KMS Keys : 
 
 * Customer Managed Keys (CMK) - The KMS keys that you create are customer managed keys. Customer managed keys are KMS keys in your AWS account that you create, own, and manage. You have full control over these KMS keys, including establishing and maintaining their key policies, IAM policies, and grants enabling and disabling them, rotating their cryptographic material adding tags creating aliases that refer to the KMS keys, and scheduling the KMS keys for deletion.
 
