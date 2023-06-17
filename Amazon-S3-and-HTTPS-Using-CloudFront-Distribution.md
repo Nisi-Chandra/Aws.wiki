@@ -223,18 +223,23 @@ Select the View protocol policy as Redirect HTTP to HTTPS.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6e4e657b-a766-4f41-8a06-1ae45fc7e875)
 
+Set as default :
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b2236246-98cd-4a1f-be9e-3777c69aec81)
+
+Web Application Firewall : Do Not Enable Security Protections
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e1d1c56c-62ed-4dc3-9d5e-87d34a3e9dc1)
 
 Alternate domain name : static.nisichandra.in
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4c1bff9d-adc1-4135-8dfd-0e0529e0f764)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/32fc7fc9-2fa7-4693-9c37-90403dac0b22)
 
 Custom SSL certificate : Import the certificate that we issued using AWS ACM
 
 Choose ACM certificates >>  static.nisichandra.in and then Click on "Create distribution"
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/32fc7fc9-2fa7-4693-9c37-90403dac0b22)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4c1bff9d-adc1-4135-8dfd-0e0529e0f764)
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cac0fbdf-daab-46cb-90b8-7e694ffe4a1b)
 
