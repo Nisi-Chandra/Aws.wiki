@@ -17,7 +17,7 @@ AWS KMS keys (KMS keys) are the primary resource in AWS KMS. You can use a KMS k
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ff0a44fc-40cc-452f-8a25-c0ebeaf0bb48)
 
-## KMS keys are of 2 types : 
+## Two types of KMS Keys : 
 
 * Customer Managed Keys (CMK) - The KMS keys that you create are customer managed keys. Customer managed keys are KMS keys in your AWS account that you create, own, and manage. You have full control over these KMS keys, including establishing and maintaining their key policies, IAM policies, and grants enabling and disabling them, rotating their cryptographic material adding tags creating aliases that refer to the KMS keys, and scheduling the KMS keys for deletion.
 
@@ -83,11 +83,11 @@ The newly created key "Shopping-production" has been created.
 
 ### * NOTE : We can not encrypt the data directly using CMK or AWS Key.
 
-# 3. Enabling encryption on a EBS volume using the CMK 
+# 3. Enabling Encryption on a EBS Volume Using CMK 
 
 Now we will see, how we can enable encryption on a EBS volume using the CMK .
 
-## Enable encryption for a root volume :
+## Enable Encryption For A Root Volume :
 
 ### The Encryption can be enabled only at the time of volume creation and EC2 instance creation.
 
@@ -330,7 +330,3 @@ These are the few use cases of KMS Management.
 Thank you for reading..!
 
 Hope this post helped you..!
-
-
-
-
