@@ -3,6 +3,7 @@
 1. What is AWS KMS
 2. How to Create  KMS Key
 3. How to enable encryption on a EBS volume using the CMK 
+2. Encrypting an additional EBS volume at the time of volume creation
 
 KMS is a key management service of AWS using to store Symmetric data encryption keys. We can use KMS encryption keys for encrypting the data present in the storage services provided by AWS like EBS, EFS, S3, RDS databases etc.
 
@@ -123,7 +124,7 @@ Now click on "Launch instance" and the Instance "webserver" will be created.
 
 ## Encryption Operations :
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/7d3998a5-be3f-49ed-ac19-1e9e0760bfcc)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/eb6cddb4-f4da-42ad-9053-2e3caadca45d)
 
 Here we can see the underline operations of root volume encryption :  
 
@@ -141,3 +142,36 @@ STEP 3 : Hypervisor gets  DATA KEY and Encrypted version of DATA KEY
 STEP 5 : Data is encrypted using DATA KEY and write into the EBS volume.[root volume encryption]
 
 STEP 4 : EBS volume is labeled with a Metadata [ Encrypted version of DATA KEY]
+
+## Case  1 : Instance is stopped and started : 
+
+ When the Instance is stopped, it will get deleted from the node and the DATA KEY will also get deleted from the node hypervisor. When the Instance is started, a new Virtual machine is created [may be in some other node] and the DATA need to load, for that the same DATA KEY is required. As the key is also deleted, it can not load data directly. Now the hypervisor will contact KMS with the encrypted metadata [placed over the EBS volume] for DATA KEY. The KMS will check 2 criteria here. 
+
+1. Whether the User is having privilege to access the requested Master Key. 
+2. Whether the Key is active at present in KMS.
+ 
+## Case  2  : MASTER key is Disabled/Deleted : 
+
+If the MASTER key is Disabled/Deleted, the DATA KEY can not be re-generated from the Encrypted DATA key and hence the Instance can not be started, once it is stopped.
+
+If the IAM user is not having privilege to USE the specified MASTER Key, then that user can not restart the instance, which is using the same Master key for encryption. We need to assign the user privilege for that particular IAM user for getting the access.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/72faf7cb-954d-4f75-aae1-1371da4014bc)
+
+2. Encrypting an additional EBS volume at the time of volume creation
+
+Now we will see how to enable encryption for an additional EBS volume.
+
+Navigate to EC2 console >> Volumes >> Create volume
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1788aa71-2086-42c4-a644-c61b5df02336)
+
+Create the volume in same Region where the Instance has been created. Under encryption option, Select the KMS key "Shopping-production" from the dropdown menu.
+
+Enter the Name tag and create volume.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/bc399ecc-48d5-4ec7-bd21-b4bbc89ed833)
+
+
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/acc34639-8a47-4d1f-8198-866f400dd07a)
