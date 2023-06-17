@@ -309,7 +309,8 @@ Now Detach and delete the encrypted volume :
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ba182fd0-0eba-4b12-b70d-b992367c1aba)
 
 Confirm Detach  encrypted volume : 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f0108aaf-36ee-4c07-97d7-af431c8d84db)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e1eac58b-54c1-4665-97ab-3086a1606bff)
 
 Delete Encrypted volume :
  
