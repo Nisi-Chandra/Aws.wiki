@@ -88,7 +88,7 @@ Web and mobile applications , Enterprise applications , Online games , Various v
 
 ## Read replicas
 
-Read replicas, as the name suggests, help scale the  read requests. We can create up to 5 read replicas within the same AZ, across AZs, or across regions. Amazon RDS uses the asynchronous replication method for the DB engine to update the read replica whenever there is a change to the primary DB instance. Read replicas are used for only reads (SELECT) Not INSERT, UPDATE, DELETE.
+Read replicas, as the name suggests, help scale the  read requests. We can create up to 5 read replicas within the same AZ, across AZs, or across regions. Amazon RDS uses the asynchronous replication method for the DB engine to update the read replica whenever there is a change to the primary DB instance. Asynchronous replication writes data to the primary storage array first and then, depending on the implementation approach, commits data to be replicated to memory or a disk. Read replicas are used for only reads (SELECT) Not INSERT, UPDATE, DELETE.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3058f709-5d3d-4359-8862-90e0568b6e28)
 
@@ -98,9 +98,9 @@ Amazon RDS automatically creates a primary database (DB) instance. Replicate eve
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fe49ea95-e26d-4338-b775-a79c550f22f4)
 
-# creating AWS RDS Instance
+# Creating AWS RDS Instance
 
-Follow the below step for creating AWS RDS Instance
+Follow the below step for Creating AWS RDS Instance
 
 To get started, navigate to the Amazon RDS Console. On the main page, Select the region in which you want to create a DB ap-south-1. 
 
