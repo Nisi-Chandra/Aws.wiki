@@ -168,10 +168,46 @@ Navigate to EC2 console >> Volumes >> Create volume
 
 Create the volume in same Region where the Instance has been created. Under encryption option, Select the KMS key "Shopping-production" from the dropdown menu.
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/acc34639-8a47-4d1f-8198-866f400dd07a)
+
 Enter the Name tag and create volume.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/bc399ecc-48d5-4ec7-bd21-b4bbc89ed833)
 
+Attach the volume to the Instance "Webserver"
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a7761c55-4b01-42a0-9ee0-6e590fa07d36)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/acc34639-8a47-4d1f-8198-866f400dd07a)
+Now the volume is created with an Encryption Key [a new DATA KEY; The root volume is encrypted with a different DATA KEY, However the master key of both  the volumes are same.]. We can apply the encryption on an EBS volume during the volume creation time only.
+
+Case 3 : Changing Paid Customer Managed KMS KEY to FREE KMS keys.
+
+If we want to change the Paid Customer Managed KMS KEY to FREE KMS keys, we can follow below steps to achieve the same : 
+
+Here we the additional volume [Encrypted -  /dev/sdf - vol-06876cd7f161d6cb9- ] is changing to FREE KMS keys
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1da48bb7-8b66-4f7e-90d5-12df8ce63fe8)
+
+1. Create snapshot of the encrypted volume :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5479a01-aa5c-4ce3-9dfa-fad40316b216)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c060c8ed-5317-4245-97e6-3d897d948742)
+
+The "webserver-additional-root-volume-snapshot" has been created .
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/809058e3-2fee-41ee-9edc-d723ec25555f)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b39dc2f9-9a9f-4438-980c-7c77926dee11)
+
+4. Managing Encrypted volume to Unencrypted volume
+
+1. We can apply the encryption on an EBS volume during the volume creation time only; it is not possible to disable/remove the encryption further.
+2. Once the encryption is enabled, we can not change the Master key.
+3. On an Unencrypted volume, we can not apply encryption further.
+
+during the creation of the EBS volume, . Every resource that is created from the encrypted volume like snapshot, volume from the snapshot etc., would be an encrypted one.
+
+For eg, we created docroot-1g EBS volume with encryption. If we create a snapshot of docroot-1g, the snapshot also would be an encrypted one and any volume that is created from the snapshot is an encrypted volume. Encrypted data cannot be decrypted without the encryption keys.
+
+But, it is possible to copy the plain text data from the encrypted volume to unencrypted volume by creating and attaching an unencrypted volume to the instance . Lets how to do this.
