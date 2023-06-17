@@ -210,14 +210,15 @@ In order to create read replicas, Backup option need to be enabled.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/59df4924-4c96-49f0-a5eb-e9d37ffe7151)
 
-Deletion protection : Enable deletion protection will Protects the database from being deleted accidentally. While this option is enabled, you can’t delete the database.
+Deletion protection : Enable deletion protection will Protects the database from being deleted accidentally. While this option is enabled, we can’t delete the database.
 
-The end of the database creation wizard shows you the estimated monthly costs for your database instance. Click on Create database to create your database instance.
+The end of the database creation wizard shows the estimated monthly costs for the database instance. Click on Create database to create your database instance.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1e8809d0-13dc-457f-8d77-9575fda5996e)
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e6bfb415-2a88-4916-893d-a6addffbd1bf)
 
-When your database is ready to use, its Status is Available. Endpoint is required for connecting to RDS DB
+When the database is ready to use, its Status is Available. Endpoint is required for connecting to RDS DB
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ad0cd69a-5597-476b-abf3-065d2da86e52)
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0b5507d1-c43c-4167-a751-dd167fc30869)
 
@@ -226,6 +227,8 @@ Now we are going to connect the MYSQL Server we have created using the DB end po
 The database "wordpress" is created during the launch itself.
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/da2d3cf2-5904-4db2-a27a-00c5a5ef4431)
+
+Checking the MySQL connectivity using DB end point : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/21a242b1-673e-472e-a1d6-3e3d6136b59c)
 
@@ -276,7 +279,7 @@ The endpoint and connectivity details are shown :
 
 We can try connecting the replica DB "zomato-read-11" and check the Database details : 
 
-the replica is connecting fine with end point and the main DB instance data is present in the replica server also.
+The replica is connecting fine with end point and the main DB instance data is present in the second replica server also.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1b515d06-bef0-4ff4-9ade-dc5e0ff07415)
 
@@ -316,16 +319,16 @@ The replica is connecting fine with end point and the main DB instance data is p
 
 Now we can upload some database contents to main DB "zomato" and  can test the replication.
 
-Created a Database "Organization" . Then we have created a table "employees" inside the table and inserted the data in it.
+Created a Database "organization". Then we have created a table "employees" inside the table and inserted the data in to it.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/228f84a8-c18c-4652-a19e-ce4831527d22)
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f37b278e-7fed-41c6-ac43-c6496701eff1)
 
-Now if we check the read replicas, we can see the same data in those database also.
+Now if we check the read replicas, we can see that the same data in present in it.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f7a253cf-d369-475b-906d-dc32b96ff80a)
 
-If we try to insert the data to replica databases, it will show error as the database is a read replica. We can not write data to it.
+If we try to insert the data to replica databases, it will show error as the database is a read replica. We can not write data into the read replica.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/016ec56e-021c-4e9b-913c-666a090b7e63)
 
@@ -372,3 +375,8 @@ We can connect to database using the subdomain name we have created "db.nisichan
 
 The replicas will work based on a round robin algorithm, whenever the clients request comes.
 
+Here we have discussed the Amazon RDS features and use cases..!
+
+Hope the article helped you..!
+
+Thank you..!
