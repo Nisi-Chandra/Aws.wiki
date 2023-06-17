@@ -1,16 +1,22 @@
 # AWS Key Management System : 
 
+1. What is AWS KMS
+2. How to Create  KMS Key
+3. How to enable encryption on a EBS volume using the CMK 
+
 KMS is a key management service of AWS using to store Symmetric data encryption keys. We can use KMS encryption keys for encrypting the data present in the storage services provided by AWS like EBS, EFS, S3, RDS databases etc.
 
 ## AWS KMS keys
 
 AWS KMS keys (KMS keys) are the primary resource in AWS KMS. You can use a KMS key to encrypt, decrypt, and re-encrypt data. It can also generate data keys that you can use outside of AWS KMS. Typically, you'll use symmetric encryption KMS keys - [ Symmetric encryption keys are used in symmetric encryption, where the same key is used for encryption and decryption, but you can also create and use asymmetric KMS keys for encryption.
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ff0a44fc-40cc-452f-8a25-c0ebeaf0bb48)
+
 ## KMS keys are of 2 types : 
 
-* Customer Managed Keys (CMK) - Generated and Managed by customers. which is a paid service.  CMK can be managed by IAM users with the appropriate policies assigned to the IAM user.
+* Customer Managed Keys (CMK) - The KMS keys that you create are customer managed keys. Customer managed keys are KMS keys in your AWS account that you create, own, and manage. You have full control over these KMS keys, including establishing and maintaining their key policies, IAM policies, and grants enabling and disabling them, rotating their cryptographic material adding tags creating aliases that refer to the KMS keys, and scheduling the KMS keys for deletion.
 
-* AWS Managed Keys - free
+* AWS Managed Keys - Free : AWS managed keys are KMS keys in your account that are created, managed, and used on your behalf by an AWS service integrated with AWS KMS.
 
 To encrypt and decrypt the data in the EBS volume, the KMS will verify below criterias : 
 
@@ -25,8 +31,98 @@ Navigate the KMS console in AWS console >> Click on Customer managed keys >> Cre
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/96d91e8f-47c9-40b2-b085-9bcca2cdf45d)
 
-* Select :
+Key Type : 
+
 *  Symmetric : A single key used for encrypting and decrypting data or generating and verifying HMAC codes
 
-* Key usage : Encrypt and decrypt : Use the key only to encrypt and decrypt data.
+Key usage : 
 
+* Encrypt and decrypt : Use the key only to encrypt and decrypt data.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d8df63fc-598b-4512-b214-6f0256a7e4ec)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/1d45a498-3d13-4c4e-a883-b10457df8765)
+
+Key material origin : KMS - recommended : AWS KMS creates and manages the key material for the KMS key.
+
+Regionality : Single-Region key : Never allow this key to be replicated into other Regions
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ba32aeb9-347a-4604-b16e-b681d262838f)
+
+ Add labels >> Alias : You can change the alias at any time . Alias name : shopping/production ; Provide the Description and Tag and click on "Next"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2bcea1b5-1b68-41fa-a9b2-12e9c296f7b6)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e7df710e-3142-4dfc-a2bf-b0c244eee5e3)
+
+Key administrators (19) : Choose the IAM users and roles who can administer this key through the KMS API. You may need to add additional permissions for the users or roles to administer this key from this console. 
+
+By setting as an Administrator, they can assign users to access the key. Here we are not selecting any IAM user and roles who can administer the key. Here only the root user can administrator this key. Now Click.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b2a85987-1ff7-48b6-9f0c-474079919269)
+
+Define key usage permission >> Select the IAM user who can use the key for encrypting the resources
+
+Review the configuration and click Finish:
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/eddb5543-e8d4-49e4-8575-5eaf66e1aeda)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ba967bcb-999c-486e-bb39-5f09df8bd1b9)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/55bb89ff-c17f-4ee7-aabd-9a619854e502)
+
+The newly created key "Shopping-production" has been created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f24acf68-e8f1-4c9d-a630-946da5528c86)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f590f3a3-db5d-45e6-87de-11d784225474)
+
+### * NOTE : We can not encrypt the data directly using CMK or AWS Key.
+
+# Enabling  encryption on a EBS volume using the CMK
+
+Now we will see, how we can enable encryption on a EBS volume using the CMK .
+
+Enable encryption for a root volume :
+
+### The Encryption can be enabled only at the time of volume creation and EC2 instance creation.
+
+Step 1  : Create an Instance : 
+ 
+Navigate to the EC2 console >> Instances >> Launch instances
+
+Instance name : webserver
+AMI : Amazon Linux
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3e2d5324-c9c3-41ea-8d96-2db79d1ccb8d)
+
+Instance type : t2.micro
+
+Key pair : provide the key pair
+
+Security group : provide the Security group.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f7ada390-b94a-4536-b2c1-1df0a7ec4987)
+
+Click on Configure storage >> Click Advanced to enable encryption for the root volume
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/621459a7-40b7-4531-8908-f6beba2b63e5)
+
+Click on the Expand arrow near to Volume 1(AMI root) (8 GiB, EBS, General purpose SSD(gp3)). 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/05577e05-c068-4384-9617-0099a99fc659)
+
+Encrypted Dropdown >> encrypted/not encrypted : Select encrypted
+
+KMS key :  shopping-production from the dropdown.  
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/bc53bf7f-22e1-48a7-914d-645c7b94d13a)
+
+Now click on "Launch instance" and the Instance "webserver" will be created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9b2ba016-40d7-481d-b76c-ce4193539667)
+
+## Encryption Operations :
+
+Here we can see the underline operations of Encrypted root volume instance launch with the provided Encryption key: 
+
+1. When the encryption is enabled, the data inside EBS volume is encrypted. 
