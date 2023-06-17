@@ -130,7 +130,7 @@ Here, I’m going to use "free tier" as a template.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d39d4c52-b1ad-472f-a3e0-610da6ef4a01)
 
-In the Settings section, give your database a name, and set the master user name and password. Make sure to write it down because you need them to connect to your database.
+In the Settings section, give the database a name, and set the master user name and password. Make sure to safely copy it, because we need them to connect to our database.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9a9cb781-8f59-4f25-93f2-687f561387c2)
 
@@ -138,7 +138,7 @@ Next, choose the database instance size.
 
 This is the size of the underlying EC2 instance.
 
-We have three classes
+We have three classes as updated before.
 
 1. Standard classes
 
@@ -155,11 +155,10 @@ It will incur some downtime to change your database size. Here selecting as a bu
 Next, configure the storage options for your Amazon RDS database.
 
 There are two storage options in Amazon RDS: general purpose and provisioned IOPS, or I/O operations per second.
-Now for storage type, if you are in production, use an Io1 type of EBS volume
-Here will use gp2 type of volume which is within the free tier, and has lower performance.
+ Here will use gp2 type of volume which is within the free tier, and has lower performance.
 
 
-We can also enable storage Auto Scaling, which will automatically increase the size of the EBS volume in case we are starting to near a threshold.we want to remain within the free tier, going to use Do not create a standby Instance, but if you want to have a standby database instance, choose to Create a standby instance
+We can also enable storage Auto Scaling, which will automatically increase the size of the EBS volume in case we are starting to near a threshold. We want to remain within the free tier, going to use Do not create a standby Instance, but if you want to have a standby database instance, choose to Create a standby instance
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2aac5055-6e37-4d82-ab8e-374739187e49)
 
@@ -167,17 +166,17 @@ Now for connectivity, we have two options
 
 1. Don’t Connect to an EC2 Compute Resources
 
-2. Connect to EC2 Compute Resources,
+2. Connect to EC2 Compute Resources
 
-This is in case you wanted to make sure that there is connectivity between a specified EC2 instance and your RDS database. The configuration in terms of networking will be done automatically, So you don’t have to handle security groups.
+This is in case you wanted to make sure that there is connectivity between a specified EC2 instance and your RDS database.  
 
-As we are going to look at all the options. So selecting don’t connect to an EC2 compute resource.
+We are selecting don’t connect to an EC2 compute resource.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/fd4207f4-558a-47ac-89f9-3e884aac0a22)
 
 Choose the VPC. The VPC defines the virtual networking environment for this DB instance : We are selecting Default VPC.[After a database is created, you can't change its VPC.] 
 
-DB subnet groupInfo : Choose the DB subnet group. The DB subnet group defines which subnets and IP ranges the DB instance can use in the VPC that you selected. Default 
+DB subnet groupInfo : Choose the DB subnet group. The DB subnet group defines which subnets and IP ranges the DB instance can use in the VPC that you selected :  Default 
  
 If you want to have public access, here I want to access this database from my own computer, hence selecting yes.
 
@@ -185,7 +184,7 @@ Public access : RDS assigns a public IP address to the database.  Amazon EC2 ins
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/58e11013-5854-4b79-a9d4-daefc125e42b)
 
-Next, we need to choose or create a security group. Here I’m selecting the existing security group ""Freedome".
+Next, we need to choose or create a security group. Here I’m selecting the existing security group ""freedom".
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/92d257ad-1d69-4e01-aaa1-b707b8a78c52)
 
@@ -201,7 +200,7 @@ In terms of database authentication, We are providing Password authentication : 
 
 There are some additional configuration options you can configure, including settings for backups, monitoring, maintenance, and automated upgrades. The default settings work for most situations.
 
-Here, we are setting Initial database name under "Database options", Amazon RDS create a database in the DB during the launch time itself.
+Here, we are setting Initial database name under "Database options", Amazon RDS create a database in the DB during the launch time itself: wordpress
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/51c36f92-b7f4-4191-910e-2986e2ce8ced)
 
