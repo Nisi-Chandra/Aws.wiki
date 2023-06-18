@@ -38,7 +38,7 @@ CloudWatch will send the notification, only after breaching the mentioned number
 
 Amazon CloudWatch provides a real time monitoring statistics. CloudWatch gives us actionable insights that help to optimize application performance, manage resource utilization, and understand system-wide operational health.
 
-#  Amazon CloudWatch Architecture : 
+#  AWS CloudWatch Architecture : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/850bc2f5-7f12-4353-900e-241ee44afe21)
 
