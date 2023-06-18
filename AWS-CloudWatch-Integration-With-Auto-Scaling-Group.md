@@ -36,7 +36,7 @@ Window 3 : Datapoint  : 30,50,60,55 : Alarm will trigger. Since threshold value 
 
 Window 4 : Datapoint  : 50,60,55,50 : Alarm will NOT trigger. Once the Alarm is triggered, it will continue in Alarm state, until a state change occur. 
 
-CloudWatch will send the notification, only after breaching the mentioned number of threshold value in a mentioned datapoints window. For example, We can set the alarm to fire, when, out of 5 datapoints window, 3 should reach the threshold value. There would be a total of 60 Datapoints available.  
+CloudWatch will send the notification, only after breaching the mentioned number of threshold value in a specified datapoints window. For example, We can set the alarm to fire, when, out of 5 datapoints window, 3 should reach the threshold value. There would be a total of 60 Datapoints available.  
 
 Amazon CloudWatch provides a real time monitoring statistics. CloudWatch gives us actionable insights that help to optimize application performance, manage resource utilization, and understand system-wide operational health.
 
