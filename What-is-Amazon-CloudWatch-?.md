@@ -338,8 +338,6 @@ Missing data treatment : How to treat missing data when evaluating the alarm : T
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/dfef8935-b330-472b-bb93-cc70220bd4ab)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5681574-82f8-49ab-99d0-b421beeb7a5b)
-
 Under Configure actions, we need to set when the Notification that should trigger by SNS.
  
 Alarm state trigger : Define the alarm state that will trigger this action : In Alarm 
