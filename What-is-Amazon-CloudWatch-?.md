@@ -244,13 +244,14 @@ Under Ec2 >>  Select By Auto Scaling Group" Metric
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
 
-/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
-
 Here, CloudWatch has collected nearly 51 Metrics related to our Auto Scaling Group Dynamic-asg. We are selecting "CPUUtilization" metrics here. and Clcik on Select metric.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a8e78b87-cb7d-4e5b-8812-8812779a0009)
 
 Now we have to set up alert from "Specify metric and conditions" Section.
+
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5681574-82f8-49ab-99d0-b421beeb7a5b)
+
 
 By Default , the period is 1 Minutes.
 
@@ -264,7 +265,6 @@ Missing data treatment : How to treat missing data when evaluating the alarm : T
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4cd99694-835d-4469-b2f2-62aec49d0549)
 
- ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5681574-82f8-49ab-99d0-b421beeb7a5b)
 
 Under Configure actions, we need to set when the Notification that should trigger by SNS.
 Alarm state trigger : Define the alarm state that will trigger this action : In Alarm : The metric or expression is outside of the defined threshold.
@@ -315,13 +315,12 @@ Under Ec2 >>  Select By Auto Scaling Group" Metric
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
 
-/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
- 
+
 Selecting "CPUUtilization" metrics here; and Clcik on Select metric.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/facae8e8-3725-4e7d-ad5d-afc6b4887fe4)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a8e78b87-cb7d-4e5b-8812-8812779a0009)
 
- Under "Specify metric and conditions",
+  Under "Specify metric and conditions",
 
 By Default , the period is 5 Minutes.
 
