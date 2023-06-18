@@ -81,11 +81,157 @@ Then click on Launch Instance.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/774c6cf5-e19d-4169-99d0-478ca9828da8)
 
+ ====
+# Configuring CloudWatch monitoring for Auto Scaling instances :
+
+Here We are Configuring the CloudWatch Alarm settings for Auto Scaling Group.
+
+In order to create Autoscaling group, we can create a Launch Template.
+
+1. Creating Launch Template:
+
+Aws console > Under Instances Section > Launch Templates >> Click on Create "Launch Templates".
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3812b1ca-1b04-4c15-9575-b061dd08b730)
+
+Provide Launch template name and description :
+
+ Launch template name : Dynamic-LT
+
+Template version description : Dynamic-LT-version-1
+
+Auto Scaling guidance : Select this if you intend to use this template with EC2 Auto Scaling
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e21b4a98-4bad-41d1-8efe-971c0e73593b)
+
+Application and OS Images Amazon Machine Image (AMI) : Amazon Linux 2023 : ami-057752b3f1d6c4d6c
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3b8415e1-1f71-45de-a701-245a7de67262)
+
+Instance type : t2.micro
+
+Key Pair : Your key pair
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/21db1947-b83a-4f2d-a6dd-d332f66851ba)
+
+Network Settings >> Security Group : Your Security Group.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/dd2049ae-db40-4db3-8e5c-357b8d8d2f74)
+ 
+Storage : Default : 8 GB Root volume
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ebb6931a-2b6a-4b56-a7e1-10b641c88d7d)
+
+Resource tags  
+
+Name : Dynamic-Instance-1
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/bdda64f9-25fc-419d-afaf-66f098d51586)
+
+Under Advanced settings : 
+
+Detailed CloudWatch monitoring : Enables you to monitor, collect, and analyze metrics about your instances through Amazon CloudWatch. Additional charges apply if enabled. Enable 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4d3cc2af-ef6f-415f-9e3b-9ec981466d82)
+
+Provide the Userdata and Click on Launch Template.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/20232d77-3375-4869-9f8f-67f067d6cab0)
+
+Now the Launch Template has been created successfully.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6ce9ea9d-c692-4d52-9d9c-2a6c8cb83882)
+
+Click on "View Launch Templates", we can see the created "Launch Template"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0a7a9f7d-3aaa-42a9-9260-b441b0decd7a)
+
+Step 2 : Now we are going to create Auto Scaling Group:
+
+From AWS console > Auto Scaling >> Auto Scaling Groups >> Click on  "Create Auto Scaling Group"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6e9abc9e-1d63-432f-b54c-6d94104763ad)
+
+Provide the Auto Scaling group name : Dynamic-asg and Load the Launch Template "Dynamic-LT" we have created .
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/29dfe346-b3c2-43c3-af7c-a7cecb291ca0)
+
+Under Network settings >> Select the VPC and Subnets where the Instance to be launched : ap-south-1a and ap-south-1b
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a61535bf-94c7-4256-9ea0-c69ae9492274)
+
+Instance type requirements : You can keep the same instance attributes or instance type from your launch template, or you can choose to override the launch template by specifying different instance attributes or manually adding instance types.
+
+Here, we are keeping the same as  launch template and click on Next.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d77d37e2-106a-4bcc-8541-527a75ae465d)
+
+Load Balancing : No Load Balancer.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e7376dcd-0444-49d3-b10b-5a0971cb5988)
+
+Health Check : 120 Seconds 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9b2919f0-1208-4699-8a34-e62b86d2721e)
+
+Under Additional settings >> Enable group metrics collection within CloudWatch : Enable
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/017b5f5a-a9dc-44a5-8c4d-c0e0c68b217c)
+
+Configure group size and scaling policies :
+
+Desired capacity : Represents the initial capacity of the Auto Scaling group at the time of creation.
+
+Maximum capacity : This is the maximum number of instances that your autoscaling group can have
+
+Minimum capacity : This is the minimum number of instances that your autoscaling group required.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/95e84c49-489b-44b3-b3a9-48f11472d432)
+
+Scaling Policies : None 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/005b2686-6844-44d0-bff5-b964c4fb67b0)
+
+Instance scale-in protection: If protect from scale in is enabled, newly launched instances will be protected from scale in by default.
+We have not enabled this feature. Click on Next 
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/99fb203b-71c4-4697-9efa-e379f3d7a876)
+
+Add notifications : Send notifications to SNS topics whenever Amazon EC2 Auto Scaling launches or terminates the EC2 instances in your Auto Scaling group
+
+Click on Add Notification :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3e4e8be1-b371-4951-9236-765b5460037c)
+
+Click on Create a Topic :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/f2695491-4752-4c8c-aa1e-bf0ca1647cc9)
+
+Provide SNS Topic and Recipient Eaail ID : 
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/392c3ebb-b904-4afa-84f3-2923835ca4e1)
+
+Add tags : Prove a Name Tag as Dynamic Instance and click on Next.
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/d8caefc7-bbb5-44a4-96f1-22b16aeec0fd)
+
+Review and click on "Create Auto Scaling group" Now the Auto Scaling group has been created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/bc00f32e-b827-412d-859e-f1445610c938)
+
+Now Under Instances, a new instance "Dynamic-Instance" has been launched as per Autoscaling Group.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9aa3242c-924a-47ca-aa77-efdf7d72faaf)
+
+Now we can configure the Alert from CloudWatch that, if the server load is increasing, an automatic Scale Out has to take place. Normally these setups will be done for High end shopping websites, which gets more traffic.
+
 Now, from AWS console Navigate to Services >> CloudWatch.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4a83a66a-7fce-4dbe-add7-632841a681cd)
 
-From CloudWatch >> Alarm Section >> Click On in alarm
+From CloudWatch >> Alarm Section >> Create Alarm
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/ef965c0c-82a2-464d-a10b-db625b0913ec)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b593dd79-2f12-4891-81e8-158136eb0617)
 
+Specify metric and conditions :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e646d723-3afc-4978-8ac0-4bc186840f6e)
