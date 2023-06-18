@@ -244,13 +244,15 @@ Under Ec2 >>  Select By Auto Scaling Group" Metric
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
 
-Here, Cloudwatch has collected nearly 51 Metrics related to our Auto Scaling Group Dynamic-asg. We are selecting "CPUUtilization" metrics here. and Clcik on Select metric.
+/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/facae8e8-3725-4e7d-ad5d-afc6b4887fe4)
+Here, CloudWatch has collected nearly 51 Metrics related to our Auto Scaling Group Dynamic-asg. We are selecting "CPUUtilization" metrics here. and Clcik on Select metric.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a8e78b87-cb7d-4e5b-8812-8812779a0009)
 
 Now we have to set up alert from "Specify metric and conditions" Section.
 
-By Default , the period is 5 Minutes.
+By Default , the period is 1 Minutes.
 
 Threshold type : Static : Use a value as a threshold
 Whenever CPUUtilization is... : Define the alarm condition : We set as Greater/Equal >= threshold
@@ -262,9 +264,9 @@ Missing data treatment : How to treat missing data when evaluating the alarm : T
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4cd99694-835d-4469-b2f2-62aec49d0549)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/25346b2b-9d62-4033-9384-eabfb90a1799)
+ ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5681574-82f8-49ab-99d0-b421beeb7a5b)
 
-Under Configure actions, we need to set when the Notification should trigger by SNS.
+Under Configure actions, we need to set when the Notification that should trigger by SNS.
 Alarm state trigger : Define the alarm state that will trigger this action : In Alarm : The metric or expression is outside of the defined threshold.
 Send a notification to the following SNS topic : Create a New Topic : The Email that need to trigger.
 Create a new topic… : The topic name must be unique. : CloudWatch-Alarm-Load-Spike
@@ -280,11 +282,82 @@ Once we create the Topic, we will get a Subscription Email to the provided email
 
 Subscription Confirmed.
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3e930208-04e0-4b85-90a7-0f44e80e110b)
+
 Now proceed to Next :
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/6201290e-67c4-406a-897d-1357dfe2495a)
 
 Add name and description :Provide name and description for the CloudWatch Alarm.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/74b93d68-9d2b-44c5-8bb5-597d73e7a0e1)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3e930208-04e0-4b85-90a7-0f44e80e110b)
+Next, Preview and create CloudWatch  Alarm by clicking "Create Alarm"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a9202813-d32a-4b66-ae46-a4f00b55e0a0)
+
+Now the Alarm has been created and is in Insufficient Data Status. That Means, It is collecting the Metrics.
+
+Now we are creating a Load decrease Alarm using the same steps we used before.
+From CloudWatch >> Alarm Section >> Create Alarm
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b593dd79-2f12-4891-81e8-158136eb0617)
+
+Specify metric and conditions : Click on "Select Metric"
+ 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e646d723-3afc-4978-8ac0-4bc186840f6e)
+
+Select "EC2"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a142b588-1b49-4eb8-9293-2cf44fe5b620)
+
+Under Ec2 >>  Select By Auto Scaling Group" Metric
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
+
+/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
+ 
+Selecting "CPUUtilization" metrics here; and Clcik on Select metric.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/facae8e8-3725-4e7d-ad5d-afc6b4887fe4)
+
+ Under "Specify metric and conditions",
+
+By Default , the period is 5 Minutes.
+
+Threshold type : Static : Use a value as a threshold
+Whenever CPUUtilization is... : Define the alarm condition : We set as  Lower/Equal<= threshold 
+
+than… : Define the threshold value [Must be a number] : 30 
+
+Additional configuration : Datapoints to alarm : 3 out of 4
+
+Missing data treatment : How to treat missing data when evaluating the alarm : Treat Missing Data as Missing. and Click on Next
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/dfef8935-b330-472b-bb93-cc70220bd4ab)
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/25346b2b-9d62-4033-9384-eabfb90a1799)
+
+Under Configure actions, we need to set when the Notification that should trigger by SNS.
+ 
+Alarm state trigger : Define the alarm state that will trigger this action : In Alarm 
+
+Send a notification to the following SNS topic : Create a New Topic : The Email that need to trigger.
+
+Create a new topic… : The topic name must be unique. : CloudWatch-Alarm-Load-Decrease
+
+Email endpoints that will receive the notification… : The email ID to receive and click on Create Topic.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/827683e8-6fae-4d8c-989c-1a211a8b1c6f)
+
+Confirm the email Subscription :
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/76e2c112-db78-4089-a43d-727086cd9222)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/36e0e3dc-0b47-4ed0-9269-011153c96d5c)
+
+Add name and description :Provide name and description for the CloudWatch Alarm.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3d5af740-d17b-4b81-ab02-eabe65cc45fb)
+
+Click on Next >> Preview and create >> CloudWatch Alarm.
+
+
