@@ -44,7 +44,7 @@ Amazon CloudWatch provides a real time monitoring statistics. CloudWatch gives u
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/850bc2f5-7f12-4353-900e-241ee44afe21)
 
-## AWS CloudWatch Integration With Auto Scaling Group
+# AWS CloudWatch Integration With Auto Scaling Group
  
 Configuring CloudWatch monitoring for Auto Scaling instances :
 
