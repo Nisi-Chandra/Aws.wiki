@@ -90,7 +90,7 @@ Name : Dynamic-Instance-1
 
 Step 10 : Under Advanced settings : 
 
-### Detailed CloudWatch monitoring : Enables you to monitor, collect, and analyze metrics about your instances through Amazon CloudWatch. Additional charges apply if enabled. Enable 
+Step 10.a :Detailed CloudWatch monitoring : Enables you to monitor, collect, and analyze metrics about your instances through Amazon CloudWatch. Additional charges apply if enabled. Enable 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/4d3cc2af-ef6f-415f-9e3b-9ec981466d82)
 
@@ -407,6 +407,8 @@ After 4 Datapoints checks [4 minutes] , "CloudWatch-Alarm-Load-Spike" Alert Stat
 When the "CloudWatch-Alarm-Load-Spike" Alert Status becomes "In Alert", we can see that the Autoscaling Dynamic Policy " Instance-Add-Policy" is also triggered and a new instance is launched. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e05eef8e-0f7f-408e-a19b-a650e074a607)
+
+# Step VIII : Case 2 : Decreasing Load of Autoscaling Group Instance
 
 Now after stopping the Stress tool, the server CPU usage will become reduced and the "CloudWatch-Alarm-Load-Decrease-From CloudWatch" will get triggered and the Alert Status will become "In Alert".
 
