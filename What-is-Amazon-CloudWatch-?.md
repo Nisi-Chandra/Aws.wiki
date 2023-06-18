@@ -320,11 +320,14 @@ Selecting "CPUUtilization" metrics here; and Clcik on Select metric.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a8e78b87-cb7d-4e5b-8812-8812779a0009)
 
-  Under "Specify metric and conditions",
+Under "Specify metric and conditions",
 
-By Default , the period is 5 Minutes.
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5681574-82f8-49ab-99d0-b421beeb7a5b)
+
+By Default , the period is 5 Minutes. We are setting it for one minute.
 
 Threshold type : Static : Use a value as a threshold
+
 Whenever CPUUtilization is... : Define the alarm condition : We set as  Lower/Equal<= threshold 
 
 than… : Define the threshold value [Must be a number] : 30 
@@ -335,7 +338,7 @@ Missing data treatment : How to treat missing data when evaluating the alarm : T
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/dfef8935-b330-472b-bb93-cc70220bd4ab)
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/25346b2b-9d62-4033-9384-eabfb90a1799)
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5681574-82f8-49ab-99d0-b421beeb7a5b)
 
 Under Configure actions, we need to set when the Notification that should trigger by SNS.
  
