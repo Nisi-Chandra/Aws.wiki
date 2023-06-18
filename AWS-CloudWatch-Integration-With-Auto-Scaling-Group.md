@@ -273,7 +273,7 @@ Step 8 : Next, Preview and create CloudWatch  Alarm by clicking "Create Alarm"
 
 Step 9 : Now the Alarm has been created and is in "Insufficient Data" Status. That Means, it is collecting the Metrics.
 
-## Step IV : Creating a Load Decrease Alarm
+## Step IV : Configuring Load Decrease Alert From CloudWatch
 
 Now we are creating a Load decrease Alarm using the same steps we used before.
 
