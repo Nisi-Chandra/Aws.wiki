@@ -424,7 +424,7 @@ We can verify the activities carried out through "Activity history" of Auto Scal
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2f94a04a-b1fd-4b12-8e73-225ca4a97e6a)
 
- In this article, we have discussed some of the AWS CloudWatch Integration steps With Auto Scaling Group..! 
+ In this article, we have discussed AWS CloudWatch Alert Integration steps With Auto Scaling Group..! 
 
 Hope it helped you..!
 
