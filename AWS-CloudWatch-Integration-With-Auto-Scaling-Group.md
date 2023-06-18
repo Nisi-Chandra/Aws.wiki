@@ -1,12 +1,14 @@
 In this article, we are going to discuss about an Important monitoring service of AWS, that is AWS CloudWatch.
 
-# What is Amazon CloudWatch
+# Introduction : 
+
+## What is Amazon CloudWatch
 
 Amazon CloudWatch is an AWS monitoring and management service which is designed for the purpose of monitoring and maintaining the services and resources which are used in AWS like Load balancers, EC2 Instances etc.
 
 CloudWatch provides up to one-minute visibility of metrics and logs data, 15 months of data retention (metrics), and the ability to perform calculations on metrics. This allows us to perform historical analysis for cost optimization and derive real-time insights into optimizing applications and infrastructure resources.
 
-# CloudWatch Metrics Collection :
+## CloudWatch Metrics Collection :
 
 When we start an EC2 instance, the Amazon CloudWatch service connect to the corresponding hypervisor and collect all the parameter details like Disk I/O operations, CPU utilizations. Network utilizations etc. will record and hence we can see that Amazon CloudWatch service is working based on PULL model. CloudWatch service is collecting the data from Hypervisor and storing. The average utilization of the past one minute is recorded as the next data point. Amazon CloudWatch by default shows 5 minutes average statistics in Free version. We can see the one minute average statistics in CloudWatch Paid version.
 
@@ -38,11 +40,11 @@ CloudWatch will send the notification, only after breaching the mentioned number
 
 Amazon CloudWatch provides a real time monitoring statistics. CloudWatch gives us actionable insights that help to optimize application performance, manage resource utilization, and understand system-wide operational health.
 
-#  AWS CloudWatch Architecture : 
+## AWS CloudWatch Architecture : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/850bc2f5-7f12-4353-900e-241ee44afe21)
 
-# AWS CloudWatch Integration With Auto Scaling Group
+## AWS CloudWatch Integration With Auto Scaling Group
  
 Configuring CloudWatch monitoring for Auto Scaling instances :
 
