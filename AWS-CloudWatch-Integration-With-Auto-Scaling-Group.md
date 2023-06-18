@@ -10,7 +10,6 @@ CloudWatch provides up to one-minute visibility of metrics and logs data, 15 mon
 
 When we start an EC2 instance, the Amazon CloudWatch service connect to the corresponding hypervisor and collect all the parameter details like Disk I/O operations, CPU utilizations. Network utilizations etc. will record and hence we can see that Amazon CloudWatch service is working based on PULL model. CloudWatch service is collecting the data from Hypervisor and storing. The average utilization of the past one minute is recorded as the next data point. Amazon CloudWatch by default shows 5 minutes average statistics in Free version. We can see the one minute average statistics in CloudWatch Paid version.
 
-
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/19aaa7f4-daa8-427c-9492-cb366717cec7)
 
 Suppose we have time and CPU utilization Graph as shown in the pic :
@@ -43,7 +42,7 @@ Amazon CloudWatch provides a real time monitoring statistics. CloudWatch gives u
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/850bc2f5-7f12-4353-900e-241ee44afe21)
 
-# AWS CloudWatch Integration In Auto Scaling Group
+# AWS CloudWatch Integration With Auto Scaling Group
  
 ## Configuring CloudWatch monitoring for Auto Scaling instances :
 
@@ -107,7 +106,7 @@ Click on "View Launch Templates", we can see the created "Launch Template"
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0a7a9f7d-3aaa-42a9-9260-b441b0decd7a)
 
-## Step II : Create Auto Scaling Group Using Launch Template
+# Step II : Create Auto Scaling Group Using Launch Template
 
 Now we are going to create Auto Scaling Group:
 
@@ -160,9 +159,7 @@ We have not enabled this feature. Click on Next
  
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/99fb203b-71c4-4697-9efa-e379f3d7a876)
 
-Step 10 : Add notifications : Send notifications to SNS topics whenever Amazon EC2 Auto Scaling launches or terminates the EC2 instances in your Auto Scaling group
-
-Click on Add Notification :
+Step 10 : Add notifications : Send notifications to SNS topics whenever Amazon EC2 Auto Scaling launches or terminates the EC2 instances in your Auto Scaling group Click on Add Notification :
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3e4e8be1-b371-4951-9236-765b5460037c)
 
@@ -186,7 +183,7 @@ Step 10.e : Now Under Instances, a new instance "Dynamic-Instance" has been laun
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9aa3242c-924a-47ca-aa77-efdf7d72faaf)
 
-# Step III. Configuring Load Increase Alert From CloudWatch
+# Step III. Configuring Load Increase Alert From CloudWatch.
 
 Now we can configure the Alert from CloudWatch that, if the server load (CPU utilization] is increasing, an automatic Scale Out has to take place. Normally these setups will be done for High end Shopping websites, which is having high traffic.
 
@@ -220,11 +217,13 @@ Step 4 : Now we have to set up alert from "Specify metric and conditions" Sectio
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/c5681574-82f8-49ab-99d0-b421beeb7a5b)
 
-By Default, the period is 5 Minutes. We have to set it for 1 minute.
+Step 4.a: By Default, the period is 5 Minutes. We have to set it for 1 minute.
 
-Step 4.a: Threshold type : Static : Use a value as a threshold
-Step 4.b : Whenever CPUUtilization is... : Define the alarm condition : We set as Greater/Equal >= threshold
-Step 4.c : than… : Define the threshold value [Must be a number] : 50 
+Step 4.b : Under Conditions Tab, Threshold type : Static : Use a value as a threshold
+
+Step 4.c : Whenever CPUUtilization is... : Define the alarm condition : We set as Greater/Equal >= threshold
+
+Step 4.d : than… : Define the threshold value [Must be a number] : 50 
 
 Step 5 : Additional configuration : 
 
