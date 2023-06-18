@@ -6,11 +6,12 @@ When we start an EC2 instance, the Amazon CloudWatch service connect to the corr
 
 Amazon CloudWatch service is working based on PULL model. CloudWatch service is collecting the data from Hypervisor and storing. The average utilization of the past one minute is recorded as the next data point.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/19aaa7f4-daa8-427c-9492-cb366717cec7)
-
 Amazon CloudWatch will not store Memory related details. 
 
 CloudWatch provides up to one-minute visibility of metrics and logs data, 15 months of data retention (metrics), and the ability to perform calculations on metrics. This allows us to perform historical analysis for cost optimization and derive real-time insights into optimizing applications and infrastructure resources.  
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/19aaa7f4-daa8-427c-9492-cb366717cec7)
+
 
 CloudWatch will send the notification, only after breaching the mentioned number of threshold value Datapoints at a mentioned timeframe. For example, We can set the alarm to fire, when out of 5 datapoints window, 3 should reach the threshold value in a 60 minutes timeframe. [There will be a total of 60 Datapoints.]. The window will be considered as a sliding window across the Datapoints.
 
@@ -351,6 +352,7 @@ Email endpoints that will receive the notification… : The email ID to receive 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/827683e8-6fae-4d8c-989c-1a211a8b1c6f)
 
 Confirm the email Subscription :
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/76e2c112-db78-4089-a43d-727086cd9222)
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/36e0e3dc-0b47-4ed0-9269-011153c96d5c)
 
@@ -358,6 +360,76 @@ Add name and description :Provide name and description for the CloudWatch Alarm.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/3d5af740-d17b-4b81-ab02-eabe65cc45fb)
 
-Click on Next >> Preview and create >> CloudWatch Alarm.
+Click on Next >> Preview and create >> CloudWatch Alarm for Load Decrease.
 
+Now both the alarms has been created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/52411dd4-48c8-4a1e-9a2e-47aa0460e450)
+
+Here, we can see that the "CloudWatch-Alarm-Load-Spike" is in "OK" status. Since the load of autoscaling group is NOT higher than 50 threshold value, the Alarm State is in OK.
+
+The Alert "CloudWatch-Alarm-Load-Decrease-From CloudWatch" is in "In alarm" status. Since the load of autoscaling group is less higher than 30 threshold value, the Alarm State is "In alarm". We can see that a new SNS alert has been came to the notification email ID. 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/20451185-431c-45e4-b7b6-db2357b36a93)
+
+Now we are editing the Autoscaling group for setting up the scaling feature in "Create dynamic scaling policy".
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/cc579021-3fa4-4074-8961-12bec5ba1389)
+
+Policy type : Simple Scaling
+Scaling policy name : Give a name for this policy : Instance-Add-Policy
+CloudWatch alarm : CloudWatch Alarm to Trigger this policy or [Choose an alarm that can scale capacity whenever:]  : CloudWatch-Alarm-Load-Spike
+ And then wait : 300 seconds before allowing another scaling activity :
+Take the action : Add 1 Instance. [ Make sure the number of Maximum Capacity of the Autoscaling group allow this increase] and click on create. Now a Dynamic scaling policy has been created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/5ed388a9-68b1-48e1-8e2b-1a57a5934ca6)
+
+Now whenever the CloudWatch Alarm "CloudWatch-Alarm-Load-Spike" becomes in "In Alarm State", this autoscaling policy will trigger an action to add 1 instance to Autoscaling group.
+
+Now again we are adding another dynamic scaling policy to Auto Scaling group to trigger an action when the CloudWatch "CloudWatch-Alarm-Load-Decrease" alarm triggers.
+
+Policy type : Simple Scaling
+Scaling policy name : Give a name for this policy : Instance-Decrease-Policy
+CloudWatch alarm : CloudWatch Alarm to Trigger this policy or [Choose an alarm that can scale capacity whenever:]  : CloudWatch-Alarm-Load-Decrease
+And then wait : 300 seconds before allowing another scaling activity :
+Take the action : Remove 1 Instance. [ Make sure the number of Minimum Capacity of the Autoscaling group allow this Decrease] and click on create. Now the second Dynamic scaling policy has been created for the Autoscaling Group.
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9043d734-2d0c-4a88-afe2-1a73567d964d)
+
+
+Now we can increase the autoscaling group instance load artificially with stress command and see, how the alerts works.
+
+Increasing the load : Connect the Ec2 instance in the autoscaling group and run the command :
+
+stress -c 1 --timeout 300
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/63b08f11-72a7-4ae5-8147-a771b3ce41f0)
+
+The CPU Utilization : htop command output :
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/442b96d0-8086-4d80-807b-089e6e0e5e2f)
+
+The "CloudWatch-Alarm-Load-Decrease-From CloudWatch" Alter Status : OK :  As the autoscaling group Instance load is Not less than 30. [ Alarm not triggered]
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/86bbff2d-40af-48b9-90ae-4bafa8392016)
+
+After 4 Datapoints checks [4 minutes] , "CloudWatch-Alarm-Load-Spike" Alert Status becomes "In Alert" Status. As the autoscaling group Instance load is MORE THAN 50.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a1624182-e44e-4016-88b3-ac6bf98dc890)
+
+ When the "CloudWatch-Alarm-Load-Spike" Alert Status becomes "In Alert", we can see that the Autoscaling Dynamic Policy " Instance-Add-Policy" is also triggered and a new instance got created.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e05eef8e-0f7f-408e-a19b-a650e074a607)
+
+Now after stopping the Stress tool, the server CPU usage will become reduced and the "CloudWatch-Alarm-Load-Decrease-From CloudWatch" will get triggered and the Alert Status will become "In Alert".
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8883d515-a8bd-4ea1-9294-51ad9f4c7bce)
+
+When the "CloudWatch-Alarm-Load-Decrease-From CloudWatch" Alert Status becomes "In Alert" , we can see that the Autoscaling Dynamic Policy " Instance-Remove-Policy" is also triggered and the instance got terminated.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/41540eac-8dbb-41e3-8aea-9a15f0c8242c)
+
+We can verify the activities carried out through "Activity history" of Auto Scaling group "Dynamic-asg".
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/2f94a04a-b1fd-4b12-8e73-225ca4a97e6a)
+
+This is a use case of CloudWatch Alarm Set up in Auto Scaling Group...!
 
