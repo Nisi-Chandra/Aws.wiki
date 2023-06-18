@@ -52,7 +52,7 @@ Here We are Configuring the CloudWatch Alarm settings for an Auto Scaling Group.
 
 In order to create Autoscaling group, we can create a Launch Template.
 
-# Step I. Creating Launch Template:
+## Step I. Creating Launch Template:
 
 Step 1 : Aws console > Under Instances Section > Launch Templates >> Click on Create "Launch Templates".
 
@@ -108,7 +108,7 @@ Click on "View Launch Templates", we can see the created "Launch Template"
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/0a7a9f7d-3aaa-42a9-9260-b441b0decd7a)
 
-# Step II : Create Auto Scaling Group Using Launch Template
+## Step II : Create Auto Scaling Group Using Launch Template
 
 Now we are going to create Auto Scaling Group:
 
@@ -185,7 +185,7 @@ Step 10.e : Now Under Instances, a new instance "Dynamic-Instance" has been laun
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9aa3242c-924a-47ca-aa77-efdf7d72faaf)
 
-# Step III. Configuring Load Increase Alert From CloudWatch.
+## Step III. Configuring Load Increase Alert From CloudWatch.
 
 Now we can configure the Alert from CloudWatch that, if the server load (CPU utilization] is increasing, an automatic Scale Out has to take place. Normally these setups will be done for High end Shopping websites, which is having high traffic.
 
@@ -273,7 +273,7 @@ Step 8 : Next, Preview and create CloudWatch  Alarm by clicking "Create Alarm"
 
 Step 9 : Now the Alarm has been created and is in "Insufficient Data" Status. That Means, it is collecting the Metrics.
 
-# Step IV : Creating a Load Decrease Alarm
+## Step IV : Creating a Load Decrease Alarm
 
 Now we are creating a Load decrease Alarm using the same steps we used before.
 
@@ -348,7 +348,7 @@ The Alert "CloudWatch-Alarm-Load-Decrease-From CloudWatch" is in "In alarm" stat
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/20451185-431c-45e4-b7b6-db2357b36a93)
 
-# Step V : Creating Dynamic Scaling Policy ; Instance-Add-Policy
+## Step V : Creating Dynamic Scaling Policy ; Instance-Add-Policy
 
 Now we are editing the Autoscaling group for setting up the scaling feature in "Create dynamic scaling policy".
 
@@ -368,7 +368,7 @@ Step 5 : Take the action : Add 1 Instance. [ Make sure the number of Maximum Cap
 
 Now whenever the CloudWatch Alarm "CloudWatch-Alarm-Load-Spike" becomes in "In Alarm State", this autoscaling policy will trigger an action to add 1 instance to Autoscaling group.
 
-# Step VI : Creating A Dynamic Scaling Policy ; Instance-Remove-Policy
+## Step VI : Creating A Dynamic Scaling Policy ; Instance-Remove-Policy
 
 Now again we are adding another dynamic scaling policy to Auto Scaling group to trigger an action when the CloudWatch "CloudWatch-Alarm-Load-Decrease" alarm triggers.
 
@@ -384,7 +384,7 @@ Step 5 : Take the action : Remove 1 Instance. [ Make sure the number of Minimum 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9043d734-2d0c-4a88-afe2-1a73567d964d)
 
-# Step VII : Case 1 :  Increasing Load of Autoscaling Group Instance
+## Step VII : Case 1 :  Increasing Load of Autoscaling Group Instance
 
 Now we can increase the autoscaling group instance load artificially with stress command and see, how the alerts works.
 
@@ -410,7 +410,7 @@ When the "CloudWatch-Alarm-Load-Spike" Alert Status becomes "In Alert", we can s
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e05eef8e-0f7f-408e-a19b-a650e074a607)
 
-# Step VIII : Case 2 : Decreasing Load of Autoscaling Group Instance
+## Step VIII : Case 2 : Decreasing Load of Autoscaling Group Instance
 
 Now after stopping the Stress tool, the server CPU usage will become reduced and the "CloudWatch-Alarm-Load-Decrease-From CloudWatch" will get triggered and the Alert Status will become "In Alert".
 
