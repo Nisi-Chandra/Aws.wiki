@@ -222,7 +222,7 @@ Now Under Instances, a new instance "Dynamic-Instance" has been launched as per 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/9aa3242c-924a-47ca-aa77-efdf7d72faaf)
 
-Now we can configure the Alert from CloudWatch that, if the server load is increasing, an automatic Scale Out has to take place. Normally these setups will be done for High end shopping websites, which gets more traffic.
+Now we can configure the Alert from CloudWatch that, if the server load (CPU utilization] is increasing, an automatic Scale Out has to take place. Normally these setups will be done for High end shopping websites, which gets more traffic.
 
 Now, from AWS console Navigate to Services >> CloudWatch.
 
@@ -232,6 +232,20 @@ From CloudWatch >> Alarm Section >> Create Alarm
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b593dd79-2f12-4891-81e8-158136eb0617)
 
-Specify metric and conditions :
-
+Specify metric and conditions : Click on "Select Metric"
+ 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/e646d723-3afc-4978-8ac0-4bc186840f6e)
+
+Select "EC2"
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a142b588-1b49-4eb8-9293-2cf44fe5b620)
+
+Under Ec2 >>  Select By Auto Scaling Group" Metric
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/67983881-fedb-40ca-890a-33ef532738e7)
+
+Here, Cloudwatch has collected nearly 51 Metrics related to our Auto Scaling Group Dynamic-asg. We are selecting "CPUUtilization" metrics here. and Clcik on Select metric.
+
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/facae8e8-3725-4e7d-ad5d-afc6b4887fe4)
+
+Now we have to set up alert from "Specify metric and conditions" Section
