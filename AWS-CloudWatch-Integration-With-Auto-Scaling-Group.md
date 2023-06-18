@@ -1,6 +1,6 @@
 In this article, we are going to discuss about an Important monitoring service of AWS, that is AWS CloudWatch.
 
-# Amazon CloudWatch
+# What is Amazon CloudWatch
 
 Amazon CloudWatch is an AWS monitoring and management service which is designed for the purpose of monitoring and maintaining the services and resources which are used in AWS like Load balancers, EC2 Instances etc.
 
@@ -38,19 +38,19 @@ CloudWatch will send the notification, only after breaching the mentioned number
 
 Amazon CloudWatch provides a real time monitoring statistics. CloudWatch gives us actionable insights that help to optimize application performance, manage resource utilization, and understand system-wide operational health.
 
-# Amazon CloudWatch Architecture : 
+#  Amazon CloudWatch Architecture : 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/850bc2f5-7f12-4353-900e-241ee44afe21)
 
 # AWS CloudWatch Integration With Auto Scaling Group
  
-## Configuring CloudWatch monitoring for Auto Scaling instances :
+Configuring CloudWatch monitoring for Auto Scaling instances :
 
 Here We are Configuring the CloudWatch Alarm settings for an Auto Scaling Group.
 
 In order to create Autoscaling group, we can create a Launch Template.
 
-## Step I. Creating Launch Template:
+# Step I. Creating Launch Template:
 
 Step 1 : Aws console > Under Instances Section > Launch Templates >> Click on Create "Launch Templates".
 
