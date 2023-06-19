@@ -14,9 +14,7 @@ Blue/green deployments provide releases with near zero-downtime and rollback cap
 
  In blue-green deployment you serve the current application version on one half of your environment (Blue) and deploy your new application to the other (Green) without affecting the blue environment. 
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/862f2ade-0eaa-4655-a229-f5259e98d870)
-
-A classic load balancer and Network load balancers are Layer 4 load balancers in which the traffics are routed to the attached instances port through the Load balancers ports, based on the receiving TCP Packet [source/destination port].
+ A classic load balancer and Network load balancers are Layer 4 load balancers in which the traffics are routed to the attached instances port through the Load balancers ports, based on the receiving TCP Packet [source/destination port].
 
 An Application load balancer works based on HTTP/HTTPS layer 7 Inspection. An application load balancer will take routing decisions based on the value in the HTTP/HTTPS request headers, message content, URL type etc. To enable canary deployment, we wanted to route traffic to different instances based on the host header value received from the client.
 
