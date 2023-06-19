@@ -487,4 +487,6 @@ If any problem is detected with the Infrastructure or application after vers
 * Quality assurance and user acceptance testing may not be enough to identify all of the anomalies or regressions.
 * An outage or issue can pose a large-scale business impact before a rollback is triggered.
 * Handling transactions: while switching the environment, some user transactions will get interrupted
-* Thanks for reading..!
+
+Thanks for reading..!
+Hope this article helped you..!
