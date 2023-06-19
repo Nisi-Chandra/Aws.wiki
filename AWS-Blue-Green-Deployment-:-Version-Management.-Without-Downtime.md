@@ -442,31 +442,21 @@ Step 12.a : In the EC2 management console, Click on Autoscaling Group under Auto
   Step 12.c : Now the Instances are added to the Target Group.
 Step 12.d : We can access the websites and make sure that the sites are loading fine with "blogapp-version2" content.
 
+### Blue Green Deployment : Forwarding 100% of traffic to new target group (blogapp-version2) using ALB rules 
+
 # Step 13 : Managing 443 Rules:
 
 Now we are editing Rules of Listener 443 to  introducing a new software version2 in production without removing the software version1.
 
- Step 13.a For that Select on Protocol: Port 443 and  Click on Actions >> Manage Rules : Click on the pencil icon to edit the rules.
+Step 13.a For that Select on Protocol: Port 443 and  Click on Actions >> Manage Rules : Click on the pencil icon to edit the rules.
 
- Step 13.b Edit the rule for Hostheader shopping.nisichandra.in THEN Filed [ Click on the pencil icon to edit] Forward to Section.
+Step 13.b Edit the rule for Hostheader shopping.nisichandra.in THEN Filed [ Click on the pencil icon to edit] Forward to Section.
 
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a3659753-960f-47ca-b1d3-9dd8247f5fc4)
+Step 13.c Select shopping-app-version-2 Target group and traffic distribution to 100%. 
 
- Step 13.c Select shopping-app-version-2 Target group and traffic distribution to 50% and 50%. 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8311209e-81f4-46f6-9a41-33355e96d72a)
 
-Now we can check what is Group-level stickiness ?
-
-# Group-level stickiness - Target Group Stickiness
-
-There are situations when we want the clients to experience the same version of the application for a specified duration. Or we want clients currently using the app to not switch to the newly deployed (green) version during their session. For these use cases, Group-level stickiness will help.
- When target group stickiness is enabled, the requests from a client are all sent to the same target group for the specified time duration. At the expiry of the duration, the requests are distributed to a target group according to the weight. ALB issues a cookie to maintain target group stickiness.
-
-The target group stickiness is different from the already existing target stickiness (also known as [Sticky Sessions].(https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#sticky-sessions)). Sticky Sessions makes sure that the requests from a client are always sticking to a particular target within a target group. Target group stickiness only ensures the requests are sent to a particular target group. Sticky sessions can be used in conjunction with the target group level stickiness.
-
-
-# Blue Green Deployment : Forwarding 100% of traffic to new target group (blogapp-version2) using ALB rules 
-
-Now we are going to introduce the software Version2 without any downtime. We are going to redirect the traffic from Blue Environment [ blogapp-version1]  to Green Environment [blogapp-version2 :] , making Green as Live and Blue as a staging environment. If any problem is detected with the Infrastructure or application after version 2 is made live, we can roll back to the previous version just by swapping the environment.
+ Now we have introduced the software Version2 without any downtime. We have redirected the traffic from Blue Environment [ blogapp-version1]  to Green Environment [blogapp-version2 :]. Now  Green as Live and Blue as a staging environment. If any problem is detected with the Infrastructure or application after version 2 is made live, we can roll back to the previous version just by swapping the environment.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/347ebde3-4c59-46c6-800f-607981ba684f)
 
@@ -483,7 +473,7 @@ The URL https://shopping.nisichandra.in/ will load with blogapp-version2 content
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b76e9e01-c937-471f-a22d-09d630b5f8be)
 
- We can roll back to blogapp-version1 if any bug detects. We only need to change the traffic distribution here between new and old versions. While  blogapp-version2 is running, we can reduce the auto scaling group desired, Minimum and Maximum capacity to 0 or half of the size for blogapp-version1 as it is not required at present, and cause unwanted billing. Whenever required, we can add the instances to Autoscaling Group and make the required software version up.
+We can roll back to blogapp-version1 if any bug detects. We only need to change the traffic distribution here between new and old versions. While  blogapp-version2 is running, we can reduce the auto scaling group desired, Minimum and Maximum capacity to 0 or half of the size for blogapp-version1 as it is not required at present, and cause unwanted billing. Whenever required, we can add the instances to Autoscaling Group and make the required software version up.
   
 # Blue/Green Deployment Pros : 
 
