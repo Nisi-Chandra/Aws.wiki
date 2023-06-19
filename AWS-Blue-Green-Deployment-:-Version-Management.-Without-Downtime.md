@@ -10,6 +10,8 @@ Blue/Green deployment methodology :
 
 Blue/green deployments provide releases with near zero-downtime and rollback capabilities. The fundamental idea behind blue/green deployment is to shift traffic between two identical environments that are running different versions of your application. The blue environment represents the current application version serving production traffic. In parallel, the green environment is staged running a different version of your application. After the green environment is ready and tested, production traffic is redirected from blue to green. If any problems are identified, you can roll back by reverting traffic back to the blue environment.
 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/a9c0a9f1-e834-4fc9-9d75-73c664e7b2d9)
+
  In blue-green deployment you serve the current application version on one half of your environment (Blue) and deploy your new application to the other (Green) without affecting the blue environment. 
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/862f2ade-0eaa-4655-a229-f5259e98d870)
@@ -464,25 +466,36 @@ There are situations when we want the clients to experience the same version of 
 The target group stickiness is different from the already existing target stickiness (also known as [Sticky Sessions].(https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-target-groups.html#sticky-sessions)). Sticky Sessions makes sure that the requests from a client are always sticking to a particular target within a target group. Target group stickiness only ensures the requests are sent to a particular target group. Sticky sessions can be used in conjunction with the target group level stickiness.
 
 
-# Blue Green Deployment : 
+# Blue Green Deployment : Forwarding 100% of traffic to new target group (blogapp-version2) using ALB rules 
 
-Forwarding 100% of traffic to new target group (blogapp-version2) using ALB rules : 
-Introducing Version2 without downtime 
+Now we are going to introduce the software Version2 without any downtime. We are going to redirect the traffic from Blue Environment [ blogapp-version1]  to Green Environment [blogapp-version2 :] , making Green as Live and Blue as a staging environment. If any problem is detected with the Infrastructure or application after version 2 is made live, we can roll back to the previous version just by swapping the environment.
 
-Version1 : blogapp-version1  : Distribution : 0%
-Version2 : blogapp-version2 :  Distribution :100%; 
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/347ebde3-4c59-46c6-800f-607981ba684f)
+
+Setup  : 
+Version1 : blogapp-version1 [Blue Environment] : Distribution : 0%
+Version2 : blogapp-version2 [Green Environment]:  Distribution :100%; 
 Group-level stickiness: Off
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8311209e-81f4-46f6-9a41-33355e96d72a)
 
 Result : 
+
 The URL https://shopping.nisichandra.in/ will load with blogapp-version2 content always.
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b76e9e01-c937-471f-a22d-09d630b5f8be)
 
-Enter the weightage in the small box next to target group box app-version1-tg : 0 (0%) app-version2-tg : 1 (100%)
+ We can roll back to blogapp-version1 if any bug detects. We only need to change the traffic distribution here between new and old versions. While  blogapp-version2 is running, we can reduce the auto scaling group desired, Minimum and Maximum capacity to 0 or half of the size for blogapp-version1 as it is not required at present, and cause unwanted billing. Whenever required, we can add the instances to Autoscaling Group and make the required software version up.
+  
+# Blue/Green Deployment Pros : 
 
-This allows the ALB to forward 100% of the traffic to app-version2-tg target group and No traffic to app-version1-tg target group.
-We can roll back to blogapp-version1 if any bug detects. We only need to change the traffic distribution here between new and old versions. While  blogapp-version2 is running, we can reduce the auto scaling group desired, Minimum and Maximum capacity to 0 or half of the size for blogapp-version1 as it is not required at present, and cause unwanted billing. Whenever required, we can add the instances to Autoscaling Group and make the required software version up.
+Simple, fast, easy to understand and implement.
+Rollback is straightforward as teams need to simply flip traffic back to the old environment in case any issue arises.
+Blue-green deployments are not as risky and vulnerable to losses as compared to other deployment strategies.
 
+# Blue/Green Deployment  Cons
+Cost is the major drawback to blue-green deployments. Replicating a production environment can be complex and expensive, especially when teams have to work with microservices.
+Quality assurance and user acceptance testing may not be enough to identify all of the anomalies or regressions.
+An outage or issue can pose a large-scale business impact before a rollback is triggered.
+Handling transactions: while switching the environment, some user transactions will get interrupted
 Thanks for reading..!
