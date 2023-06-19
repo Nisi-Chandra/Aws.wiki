@@ -446,9 +446,18 @@ Step 12.d : We can access the websites and make sure that the sites are loading 
 
 # Step 13 : Managing 443 Rules:
 
-Now we are editing Rules of Listener 443 to  introducing a new software version2 in production without removing the software version1.
+Now with Application load Balancer 443 Rules, we are going to introducing a new software version2 in production without removing the software version1. We have to redirect all the traffic from Blue Environment [ blogapp-version1]  to Green Environment [blogapp-version2 :] So that the Green will server as Live environment and Blue as a staging environment. 
 
-Step 13.a For that Select on Protocol: Port 443 and  Click on Actions >> Manage Rules : Click on the pencil icon to edit the rules.
+![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/347ebde3-4c59-46c6-800f-607981ba684f)
+
+Setup  : 
+Version1 : blogapp-version1 [Blue Environment] : Distribution : 0%
+
+Version2 : blogapp-version2 [Green Environment]:  Distribution :100%; 
+
+Group-level stickiness: Off
+
+Step 13.a Select on Protocol: Port 443 and  Click on Actions >> Manage Rules : Click on the pencil icon to edit the rules.
 
 Step 13.b Edit the rule for Hostheader shopping.nisichandra.in THEN Filed [ Click on the pencil icon to edit] Forward to Section.
 
@@ -456,34 +465,26 @@ Step 13.c Select shopping-app-version-2 Target group and traffic distribution to
 
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8311209e-81f4-46f6-9a41-33355e96d72a)
 
- Now we have introduced the software Version2 without any downtime. We have redirected the traffic from Blue Environment [ blogapp-version1]  to Green Environment [blogapp-version2 :]. Now  Green as Live and Blue as a staging environment. If any problem is detected with the Infrastructure or application after version 2 is made live, we can roll back to the previous version just by swapping the environment.
-
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/347ebde3-4c59-46c6-800f-607981ba684f)
-
-Setup  : 
-Version1 : blogapp-version1 [Blue Environment] : Distribution : 0%
-Version2 : blogapp-version2 [Green Environment]:  Distribution :100%; 
-Group-level stickiness: Off
-
-![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/8311209e-81f4-46f6-9a41-33355e96d72a)
-
 Result : 
 
 The URL https://shopping.nisichandra.in/ will load with blogapp-version2 content always.
 
+Now we have introduced the software Version2 without any downtime.
+
 ![image](https://github.com/Nisi-Chandra/Aws/assets/134756912/b76e9e01-c937-471f-a22d-09d630b5f8be)
 
-We can roll back to blogapp-version1 if any bug detects. We only need to change the traffic distribution here between new and old versions. While  blogapp-version2 is running, we can reduce the auto scaling group desired, Minimum and Maximum capacity to 0 or half of the size for blogapp-version1 as it is not required at present, and cause unwanted billing. Whenever required, we can add the instances to Autoscaling Group and make the required software version up.
+If any problem is detected with the Infrastructure or application after version 2 is made live, we can roll back to the previous version just by swapping the environment. We only need to change the traffic distribution here between new and old versions. While  blogapp-version2 is running, we can reduce the auto scaling group desired, Minimum and Maximum capacity to 0 or half of the size for blogapp-version1 as it is not required at present, and cause unwanted billing. Whenever required, we can add the instances to Autoscaling Group and make the required software version up.
   
 # Blue/Green Deployment Pros : 
 
-Simple, fast, easy to understand and implement.
-Rollback is straightforward as teams need to simply flip traffic back to the old environment in case any issue arises.
-Blue-green deployments are not as risky and vulnerable to losses as compared to other deployment strategies.
+* Simple, fast, easy to understand and implement.
+* Rollback is straightforward as teams need to simply flip traffic back to the old environment in case any issue arises.
+* Blue-green deployments are not as risky and vulnerable to losses as compared to other deployment strategies.
 
 # Blue/Green Deployment  Cons
-Cost is the major drawback to blue-green deployments. Replicating a production environment can be complex and expensive, especially when teams have to work with microservices.
-Quality assurance and user acceptance testing may not be enough to identify all of the anomalies or regressions.
-An outage or issue can pose a large-scale business impact before a rollback is triggered.
-Handling transactions: while switching the environment, some user transactions will get interrupted
-Thanks for reading..!
+
+* Cost is the major drawback to blue-green deployments. Replicating a production environment can be complex and expensive, especially when teams have to work with microservices.
+* Quality assurance and user acceptance testing may not be enough to identify all of the anomalies or regressions.
+* An outage or issue can pose a large-scale business impact before a rollback is triggered.
+* Handling transactions: while switching the environment, some user transactions will get interrupted
+* Thanks for reading..!
